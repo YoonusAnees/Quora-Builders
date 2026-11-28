@@ -10,7 +10,7 @@ import ServiceCard from '../components/ServiceCard';
 import ProjectCard from '../components/ProjectCard';
 import PageWrapper from '../components/PageWrapper';
 import SEO from '../components/SEO';
-import { COMPANY, PROJECTS, SERVICES, LOCATIONS, HOME_CONSTRUCTION_BUSINESS_SCHEMA } from '../config/company';
+import { COMPANY, PROJECTS, SERVICES, LOCATIONS, HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA } from '../config/company';
 import heroImg from '../assets/Hero.jpg';
 import aboutImg from '../assets/aboutquora.png';
 
@@ -51,13 +51,13 @@ export default function Home() {
         title="House Construction & Engineering in Kandy, Sri Lanka"
         description="Quora Builders is a premier house construction and civil engineering firm in Kandy, Sri Lanka. Specialized in custom luxury homes, sloped land foundation engineering, and turnkey building."
         canonical="/"
-        schema={HOME_CONSTRUCTION_BUSINESS_SCHEMA}
+        schema={[HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA]}
       />
 
       {/* Hero Section */}
       <HeroSection
         title="House Construction & Engineering in Kandy"
-        subtitle="Quora Builder delivers custom luxury homes, hillside structural foundation engineering, and turnkey house construction across Kandy, Sri Lanka."
+        subtitle="Quora Builders delivers custom luxury homes, hillside structural foundation engineering, and turnkey house construction across Kandy, Sri Lanka."
         imageUrl={heroImg}
       />
 
@@ -100,7 +100,7 @@ export default function Home() {
               <div className="relative rounded-lg overflow-hidden shadow-2xl border-4 border-white">
                 <img
                   src={aboutImg}
-                  alt="House construction site in Kandy by Quora Builder"
+                  alt="House construction site in Kandy by Quora Builders"
                   className="w-full h-[450px] object-cover"
                 />
                 <div className="absolute bottom-6 right-6 bg-accent text-primary p-6 rounded shadow-xl text-center max-w-[160px]">
@@ -118,13 +118,13 @@ export default function Home() {
               className="lg:col-span-7 space-y-6"
             >
               <span className="text-accent font-extrabold tracking-widest text-xs md:text-sm uppercase block">
-                ABOUT QUORA BUILDER
+                ABOUT QUORA BUILDERS
               </span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-primary tracking-tight">
                 Crafting Exceptional Homes in Kandy with Engineering Integrity
               </h2>
               <p className="text-neutral-muted text-base leading-relaxed">
-                Quora Builder is a premier house construction and civil engineering contractor headquartered in Akurana, Kandy. We specialize in building modern single-storey, two-storey, and hillside luxury family residences.
+                Quora Builders is a premier house construction and civil engineering contractor headquartered in Akurana, Kandy. We specialize in building modern single-storey, two-storey, and hillside luxury family residences.
               </p>
               <p className="text-neutral-muted text-base leading-relaxed">
                 From initial topographical soil surveys and 3D architectural blueprints to municipal council approvals, foundation earthworks, and fine interior joinery, we manage your home construction journey with total transparency.
@@ -144,7 +144,7 @@ export default function Home() {
                   to="/about"
                   className="inline-flex items-center bg-primary hover:bg-primary-light text-white font-bold py-3 px-6 rounded transition-colors duration-300 shadow-md group text-sm"
                 >
-                  <span>Learn More About Quora Builder</span>
+                  <span>Learn More About Quora Builders</span>
                   <ArrowRight className="h-4 w-4 ml-2 transform group-hover:translate-x-1 transition-transform text-accent" />
                 </Link>
                 <Link
@@ -233,7 +233,7 @@ export default function Home() {
                 ENGINEERING VANTAGE
               </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-                Why Property Owners Trust Quora Builder
+                Why Property Owners Trust Quora Builders
               </h2>
               <div className="h-1 bg-accent w-24 rounded-full" />
               <p className="text-gray-300 text-sm md:text-base leading-relaxed">
@@ -340,7 +340,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle
             subtitle="CLIENT TRUST"
-            title="What Homeowners Say About Quora Builder"
+            title="What Homeowners Say About Quora Builders"
           />
 
           <motion.div
@@ -378,7 +378,7 @@ export default function Home() {
             Ready to Build Your Home in Kandy?
           </h2>
           <p className="text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            Whether you need a topographical soil assessment, architectural 3D plans, or complete turnkey house construction, Quora Builder is here to bring your vision to life.
+            Whether you need a topographical soil assessment, architectural 3D plans, or complete turnkey house construction, Quora Builders is here to bring your vision to life.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
             <Link

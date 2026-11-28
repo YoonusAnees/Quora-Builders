@@ -33,7 +33,7 @@ export default function Footer() {
 
   const handleSubscribe = (e) => {
     e.preventDefault();
-    alert('Thank you for subscribing to Quora Builder newsletter!');
+    alert('Thank you for subscribing to Quora Builders newsletter!');
     e.target.reset();
   };
 

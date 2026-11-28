@@ -8,7 +8,6 @@ export const COMPANY = {
   phone: "+94 77 302 0979",
   phoneRaw: "+94773020979",
   email: "info@quorabuilders.com",
-  supportEmail: "Quorabuilders@gmail.com",
   whatsapp: "https://wa.me/94773020979",
   address: {
     streetAddress: "Akurana",
@@ -83,6 +82,18 @@ export const HOME_CONSTRUCTION_BUSINESS_SCHEMA = {
     "https://www.tiktok.com/@quorabuilders?_r=1&_t=ZS-97iMut67ymw",
     "https://www.instagram.com/quorabuilders"
   ]
+};
+
+export const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quorabuilders.com/#website",
+  "name": "Quora Builders",
+  "alternateName": ["QuoraBuilders", "Quora Builder"],
+  "url": "https://quorabuilders.com/",
+  "publisher": {
+    "@id": "https://quorabuilders.com/#organization"
+  }
 };
 
 export const SERVICES = [

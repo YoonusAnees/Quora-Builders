@@ -39,7 +39,7 @@ export default function Contact() {
 
   const faqs = [
     {
-      question: "What service areas does Quora Builder cover in Kandy?",
+      question: "What service areas does Quora Builders cover in Kandy?",
       answer: "We are headquartered in Akurana, Kandy and construct residential houses across Kandy City, Peradeniya, Katugastota, Kundasale, Ampitiya, Digana, and Kadugannawa."
     },
     {
@@ -56,7 +56,7 @@ export default function Contact() {
     },
     {
       question: "Are you fully licensed and insured?",
-      answer: "Yes, Quora Builder operates strictly in compliance with ICTAD/CIDA building standards and carries comprehensive site liability insurance for all construction operations."
+      answer: "Yes, Quora Builders operates strictly in compliance with ICTAD/CIDA building standards and carries comprehensive site liability insurance for all construction operations."
     }
   ];
 
@@ -83,7 +83,7 @@ export default function Contact() {
         title="Contact Quora Builders | Kandy Office & Free Consultation"
         description="Contact Quora Builders in Akurana, Kandy. Call +94 77 302 0979 or email info@quorabuilders.com for house construction consultations, BOQ estimates, and site assessments."
         canonical="/contact"
-        schema={[HOME_CONSTRUCTION_BUSINESS_SCHEMA, faqSchema]}
+        schema={HOME_CONSTRUCTION_BUSINESS_SCHEMA}
       />
 
       {/* Sub-Hero Header */}
@@ -117,7 +117,7 @@ export default function Contact() {
                 <h2 className="text-3xl font-extrabold text-primary tracking-tight">Connect With Our Kandy Office</h2>
                 <div className="h-1 bg-accent w-16 mt-2 rounded" />
                 <p className="text-neutral-muted text-sm leading-relaxed mt-4">
-                  For house construction inquiries, site visits, or architectural plan consultations, contact Quora Builder using our details below or drop by our Akurana office.
+                  For house construction inquiries, site visits, or architectural plan consultations, contact Quora Builders using our details below or drop by our Akurana office.
                 </p>
               </div>
 
