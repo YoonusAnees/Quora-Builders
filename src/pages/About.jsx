@@ -253,8 +253,8 @@ export default function About() {
   return (
     <PageWrapper>
       <SEO
-        title="About Quora Builder | Civil & Structural Engineering in Kandy"
-        description="Learn about Quora Builder's history, structural engineering standards, and commitment to custom house construction across Kandy, Sri Lanka."
+        title="About Quora Builders | Civil & Structural Engineering in Kandy"
+        description="Learn about Quora Builders' history, structural engineering standards, and commitment to custom house construction across Kandy, Sri Lanka."
         canonical="/about"
       />
       {/* ----------------------------------------------------

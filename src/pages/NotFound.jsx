@@ -8,7 +8,7 @@ export default function NotFound() {
     <PageWrapper>
       <SEO
         title="404 - Page Not Found"
-        description="The requested page could not be found on Quora Builder."
+        description="The requested page could not be found on Quora Builders."
       />
 
       <section className="min-h-[70vh] bg-primary text-white flex items-center justify-center py-20 px-4">

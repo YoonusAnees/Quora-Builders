@@ -31,8 +31,8 @@ export default function GuideDetail() {
   return (
     <PageWrapper>
       <SEO
-        title={guide.title}
-        description={guide.excerpt}
+        title={guide.metaTitle || guide.title}
+        description={guide.metaDesc || guide.excerpt}
         canonical={`/guides/${guide.slug}`}
         schema={articleSchema}
       />

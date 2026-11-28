@@ -32,8 +32,8 @@ export default function ProjectDetail() {
   return (
     <PageWrapper>
       <SEO
-        title={`${project.title} - ${project.location}`}
-        description={`${project.description} Constructed by Quora Builder in ${project.location}.`}
+        title={project.metaTitle || `${project.title} - ${project.location}`}
+        description={project.metaDesc || `${project.description} Constructed by Quora Builders in ${project.location}.`}
         canonical={`/projects/${project.slug}`}
         image={project.image}
         schema={projectSchema}

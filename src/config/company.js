@@ -1,13 +1,14 @@
 export const COMPANY = {
-  name: "Quora Builder",
-  fullName: "Quora Builder | House Construction & Engineering",
+  name: "Quora Builders",
+  fullName: "Quora Builders | House Construction & Engineering",
   legalName: "Quora Builders",
   tagline: "House Construction & Engineering – Kandy, Sri Lanka",
-  description: "Quora Builder is a premier house construction and engineering firm in Kandy, Sri Lanka. We specialize in custom residential house construction, architectural design, structural engineering for sloped terrain, home renovation, and turnkey project management.",
+  description: "Quora Builders is a premier house construction and civil engineering firm in Kandy, Sri Lanka. Specialized in custom residential house construction, architectural design, structural engineering for sloped terrain, home renovation, and turnkey project management.",
   url: "https://quorabuilders.com",
   phone: "+94 77 302 0979",
   phoneRaw: "+94773020979",
-  email: "Quorabuilders@gmail.com",
+  email: "info@quorabuilders.com",
+  supportEmail: "Quorabuilders@gmail.com",
   whatsapp: "https://wa.me/94773020979",
   address: {
     streetAddress: "Akurana",
@@ -36,13 +37,62 @@ export const COMPANY = {
   ]
 };
 
+export const HOME_CONSTRUCTION_BUSINESS_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://quorabuilders.com/#organization",
+  "name": "Quora Builders",
+  "legalName": "Quora Builders",
+  "url": "https://quorabuilders.com",
+  "email": "info@quorabuilders.com",
+  "telephone": "+94 77 302 0979",
+  "priceRange": "$$$",
+  "image": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200",
+  "description": "Quora Builders is a premier house construction and civil engineering firm in Kandy, Sri Lanka, specializing in custom residential homes, sloped terrain foundation engineering, and turnkey building.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Akurana",
+    "addressLocality": "Kandy",
+    "addressRegion": "Central Province",
+    "postalCode": "20850",
+    "addressCountry": "LK"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 7.3863563,
+    "longitude": 80.6165344
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "08:00",
+    "closes": "18:00"
+  },
+  "areaServed": [
+    "Kandy",
+    "Peradeniya",
+    "Katugastota",
+    "Kundasale",
+    "Ampitiya",
+    "Digana",
+    "Kadugannawa"
+  ],
+  "sameAs": [
+    "https://www.facebook.com/quorabuilders",
+    "https://www.tiktok.com/@quorabuilders?_r=1&_t=ZS-97iMut67ymw",
+    "https://www.instagram.com/quorabuilders"
+  ]
+};
+
 export const SERVICES = [
   {
     slug: "house-construction",
     title: "House Construction",
     subtitle: "Custom Luxury & Family Home Construction in Kandy",
+    metaTitle: "House Construction in Kandy | Turnkey Luxury Home Builders",
+    metaDesc: "Premier turnkey house construction in Kandy, Sri Lanka by Quora Builders. Specializing in hillside structural engineering, reinforced concrete, and luxury homes.",
     shortDesc: "End-to-end turnkey house construction tailored to Kandy's unique hill country topography and climate.",
-    longDesc: "Quora Builder provides comprehensive residential house construction across Kandy and surrounding areas. From site preparation and foundation pouring on sloped terrain to superstructure framing, roofing, and fine interior handovers, we deliver durable, weather-resistant, modern homes.",
+    longDesc: "Quora Builders provides comprehensive residential house construction across Kandy and surrounding areas. From site preparation and foundation pouring on sloped terrain to superstructure framing, roofing, and fine interior handovers, we deliver durable, weather-resistant, modern homes.",
     icon: "Home",
     deliverables: [
       "Turnkey house construction from site clearing to keys handover",
@@ -61,13 +111,15 @@ export const SERVICES = [
     ],
     faqs: [
       { q: "How long does house construction take in Kandy?", a: "Standard 2,000 - 3,000 sq ft two-storey houses typically take 7 to 10 months depending on soil conditions, weather, and finishing customization." },
-      { q: "Do you handle foundation engineering for hillside plots?", a: "Yes. Kandy's sloped terrain requires specialized soil testing, retaining wall design, and stepped footings which are core specialties of Quora Builder." }
+      { q: "Do you handle foundation engineering for hillside plots?", a: "Yes. Kandy's sloped terrain requires specialized soil testing, retaining wall design, and stepped footings which are core specialties of Quora Builders." }
     ]
   },
   {
     slug: "architectural-design",
     title: "Architectural Design",
     subtitle: "3D Visualizations & Functional Floor Plans for Hillside Living",
+    metaTitle: "Architectural Design & 3D House Plans in Kandy",
+    metaDesc: "Custom 2D floor plans, 3D architectural visualizations, and Kandy Municipal Council permit approval blueprints designed by Quora Builders.",
     shortDesc: "Custom architectural planning, 3D renderings, and local authority submission drawings.",
     longDesc: "Our architectural design service combines aesthetic elegance with hill-country climate considerations. We design homes optimized for natural lighting, ventilation, rainwater harvesting, and spatial harmony with Kandy's natural landscape.",
     icon: "Compass",
@@ -91,8 +143,10 @@ export const SERVICES = [
     slug: "structural-engineering",
     title: "Structural Engineering",
     subtitle: "Safe, Resilient Foundations & Column Design for Sloped Terrain",
+    metaTitle: "Structural Engineering & Hillside Foundations Kandy",
+    metaDesc: "Chartered structural engineering in Kandy: geotechnical soil testing, stepped pile footings, and reinforced earth retaining walls for steep hillside plots.",
     shortDesc: "Chartered structural engineering, soil testing, column reinforcement, and retaining walls.",
-    longDesc: "Quora Builder's structural engineering team ensures your structure remains safe, stable, and seismic-resilient. We conduct rigorous geotechnical surveys and design engineered foundations specifically calculated for Kandy's clay, rock, and hillside slopes.",
+    longDesc: "Quora Builders' structural engineering team ensures your structure remains safe, stable, and seismic-resilient. We conduct rigorous geotechnical surveys and design engineered foundations specifically calculated for Kandy's clay, rock, and hillside slopes.",
     icon: "Shield",
     deliverables: [
       "Geotechnical soil investigation & load tolerance reports",
@@ -113,8 +167,10 @@ export const SERVICES = [
     slug: "home-renovation",
     title: "Home Renovation & Remodeling",
     subtitle: "Modernizing Existing Residences & Structural Upgrades",
+    metaTitle: "Home Renovation & Structural Remodeling in Kandy",
+    metaDesc: "Professional home renovation in Kandy: second-storey structural extensions, open-plan conversions, roof waterproofing, and modern residential upgrades.",
     shortDesc: "Second-floor extensions, structural wall modifications, roofing upgrades, and modern refits.",
-    longDesc: "Upgrade your existing house with Quora Builder's structural renovation capabilities. Whether adding a second floor, converting roof spaces, remodeling kitchens/bathrooms, or strengthening vintage foundations, we deliver modern comfort without compromising structural integrity.",
+    longDesc: "Upgrade your existing house with Quora Builders' structural renovation capabilities. Whether adding a second floor, converting roof spaces, remodeling kitchens/bathrooms, or strengthening vintage foundations, we deliver modern comfort without compromising structural integrity.",
     icon: "Wrench",
     deliverables: [
       "Second-storey structural floor additions",
@@ -128,15 +184,17 @@ export const SERVICES = [
       { step: "02", name: "Phased Renovation Plan", desc: "Executing upgrades with minimal interruption to your living space." }
     ],
     faqs: [
-      { q: "Can Quora Builder add a 2nd floor to an old house?", a: "Yes, after performing a structural load test on the ground floor foundation and columns, we engineer lightweight steel or concrete extensions." }
+      { q: "Can Quora Builders add a 2nd floor to an old house?", a: "Yes, after performing a structural load test on the ground floor foundation and columns, we engineer lightweight steel or concrete extensions." }
     ]
   },
   {
     slug: "interior-finishing",
     title: "Interior & Exterior Finishing",
     subtitle: "High-Quality Tiling, Woodwork, Ceilings & Facade Detailing",
+    metaTitle: "Interior & Exterior Finishing Craftsmen in Kandy",
+    metaDesc: "High-end porcelain tiling, custom teak woodwork, titanium flooring, aluminum fittings, and anti-fungal exterior painting in Kandy by Quora Builders.",
     shortDesc: "Premium plastering, tile laying, custom joinery, aluminum work, and weather-shield painting.",
-    longDesc: "The final finish determines the beauty and longevity of your home. Quora Builder provides skilled craftsmanship in tile laying, teak/mahogany door installation, titanium flooring, drop ceilings, and mold-resistant exterior painting engineered for Kandy's humid climate.",
+    longDesc: "The final finish determines the beauty and longevity of your home. Quora Builders provides skilled craftsmanship in tile laying, teak/mahogany door installation, titanium flooring, drop ceilings, and mold-resistant exterior painting engineered for Kandy's humid climate.",
     icon: "Paintbrush",
     deliverables: [
       "Precision porcelain & granite floor/wall tiling",
@@ -157,8 +215,10 @@ export const SERVICES = [
     slug: "project-management",
     title: "Construction Project Management",
     subtitle: "Transparent Budgeting, Timeline Supervision & Quality Assurance",
+    metaTitle: "Construction Project Management & BOQ in Kandy",
+    metaDesc: "End-to-end construction site management in Kandy: transparent fixed-line BOQ contracts, material quality testing, and on-time milestone delivery.",
     shortDesc: "End-to-end site management, BOQ verification, material procurement, and progress reporting.",
-    longDesc: "Avoid cost overruns and delays with Quora Builder's professional project management. We manage site labor, verify raw material quality, coordinate sub-contractors, and provide transparent weekly digital progress reports to home owners.",
+    longDesc: "Avoid cost overruns and delays with Quora Builders' professional project management. We manage site labor, verify raw material quality, coordinate sub-contractors, and provide transparent weekly digital progress reports to home owners.",
     icon: "ClipboardList",
     deliverables: [
       "Itemized Bill of Quantities (BOQ) & price lock contract",
@@ -182,6 +242,8 @@ export const PROJECTS = [
     slug: "modern-luxury-villa-kandy",
     title: "Modern Two-Storey Hillside Villa",
     location: "Akurana, Kandy",
+    metaTitle: "Modern Two-Storey Hillside Villa | Akurana, Kandy Project",
+    metaDesc: "3,200 sq ft luxury contemporary villa constructed on a steep hillside plot in Akurana, Kandy. Features stepped foundation engineering and cantilevered balconies.",
     category: "Residential",
     area: "3,200 sq ft",
     floors: "2 Storeys",
@@ -199,6 +261,8 @@ export const PROJECTS = [
     slug: "residential-house-peradeniya",
     title: "Contemporary Family Residence",
     location: "Peradeniya, Kandy",
+    metaTitle: "Contemporary Family Residence | Peradeniya, Kandy Project",
+    metaDesc: "2,400 sq ft modern two-storey home built near the Mahaweli river corridor in Peradeniya with elevated flood-resilient foundation engineering by Quora Builders.",
     category: "Residential",
     area: "2,400 sq ft",
     floors: "2 Storeys",
@@ -216,6 +280,8 @@ export const PROJECTS = [
     slug: "custom-family-home-katugastota",
     title: "Custom Two-Storey Executive Home",
     location: "Katugastota, Kandy",
+    metaTitle: "Custom Two-Storey Executive Home | Katugastota, Kandy Project",
+    metaDesc: "2,800 sq ft executive family residence in Katugastota integrating classic Kandy roof architecture with modern minimalist interior teak woodwork.",
     category: "Residential",
     area: "2,800 sq ft",
     floors: "2 Storeys",
@@ -233,6 +299,8 @@ export const PROJECTS = [
     slug: "luxury-residence-kundasale",
     title: "Modern Minimalist Villa",
     location: "Kundasale, Kandy",
+    metaTitle: "Modern Minimalist Villa | Kundasale, Kandy Project",
+    metaDesc: "3,500 sq ft luxury villa in Kundasale featuring double-height ceilings, courtyard garden, deep clay foundation engineering, and titanium polished floors.",
     category: "Residential",
     area: "3,500 sq ft",
     floors: "2 Storeys",
@@ -250,6 +318,8 @@ export const PROJECTS = [
     slug: "slope-engineered-villa-ampitiya",
     title: "Hillside Terrace House",
     location: "Ampitiya, Kandy",
+    metaTitle: "Hillside Terrace House | Ampitiya, Kandy Project",
+    metaDesc: "2,200 sq ft split-level terraced residence in Ampitiya engineered with reinforced concrete retaining walls and monsoon rainwater runoff channels.",
     category: "Residential",
     area: "2,200 sq ft",
     floors: "2 Storeys",
@@ -267,6 +337,8 @@ export const PROJECTS = [
     slug: "modern-home-digana",
     title: "Eco-Friendly Residence",
     location: "Digana, Kandy",
+    metaTitle: "Eco-Friendly Golf Resort Residence | Digana, Kandy Project",
+    metaDesc: "2,600 sq ft eco-friendly home constructed near Victoria Golf Resort in Digana. Highlights solar energy harvesting and local stone facade cladding.",
     category: "Residential",
     area: "2,600 sq ft",
     floors: "2 Storeys",
@@ -287,50 +359,64 @@ export const LOCATIONS = [
     slug: "kandy",
     name: "Kandy City",
     title: "House Construction in Kandy City & Central Suburbs",
+    metaTitle: "House Construction in Kandy City & Central Suburbs",
+    metaDesc: "Premier residential house construction and structural engineering across Kandy municipal council and central suburbs by Quora Builders.",
     shortDesc: "Premier residential house construction and structural engineering across Kandy municipal council and surrounding neighborhoods.",
-    content: "Building in Kandy city requires careful site planning, adherence to municipal building bylaws, and engineering customized for Kandy's unique hilly terrain and rainfall patterns. Quora Builder provides end-to-end house construction services from foundation testing to final key handover."
+    content: "Building in Kandy city requires careful site planning, adherence to municipal building bylaws, and engineering customized for Kandy's unique hilly terrain and rainfall patterns. Quora Builders provides end-to-end house construction services from foundation testing to final key handover."
   },
   {
     slug: "peradeniya",
     name: "Peradeniya",
     title: "House Construction Companies in Peradeniya, Kandy",
+    metaTitle: "House Construction Companies in Peradeniya, Kandy",
+    metaDesc: "Custom home building, structural design, and river-corridor foundation engineering services in Peradeniya by Quora Builders.",
     shortDesc: "Custom home building, structural design, and residential construction services in Peradeniya.",
-    content: "Peradeniya is one of Kandy's most sought-after residential suburbs. Quora Builder offers custom house construction, river-corridor foundation engineering, and home renovations for families in Peradeniya."
+    content: "Peradeniya is one of Kandy's most sought-after residential suburbs. Quora Builders offers custom house construction, river-corridor foundation engineering, and home renovations for families in Peradeniya."
   },
   {
     slug: "katugastota",
     name: "Katugastota",
     title: "House Builders & Construction in Katugastota, Kandy",
+    metaTitle: "House Builders & Construction in Katugastota, Kandy",
+    metaDesc: "Quality residential house construction, architectural drafting, and project management in Katugastota by Quora Builders.",
     shortDesc: "Quality residential house construction, architectural drafting, and project management in Katugastota.",
-    content: "With rapid residential growth along the Katugastota corridor, Quora Builder delivers top-tier structural engineering and modern home construction tailored to local land conditions."
+    content: "With rapid residential growth along the Katugastota corridor, Quora Builders delivers top-tier structural engineering and modern home construction tailored to local land conditions."
   },
   {
     slug: "kundasale",
     name: "Kundasale",
     title: "House Construction Services in Kundasale & Pallekele",
+    metaTitle: "House Construction Services in Kundasale & Pallekele",
+    metaDesc: "Turnkey luxury villa and family house construction in Kundasale and Pallekele with fixed BOQ price locks by Quora Builders.",
     shortDesc: "Turnkey luxury villa and family house construction in Kundasale and Pallekele.",
-    content: "Kundasale offers flatter residential plots and growing developments. Quora Builder constructs contemporary single and two-storey luxury homes engineered for comfort and long-term value."
+    content: "Kundasale offers flatter residential plots and growing developments. Quora Builders constructs contemporary single and two-storey luxury homes engineered for comfort and long-term value."
   },
   {
     slug: "ampitiya",
     name: "Ampitiya",
     title: "Hillside House Builders in Ampitiya, Kandy",
+    metaTitle: "Hillside House Builders in Ampitiya, Kandy",
+    metaDesc: "Specialized hillside house construction, retaining wall engineering, and architectural designs for steep terrain in Ampitiya by Quora Builders.",
     shortDesc: "Specialized hillside house construction, retaining wall engineering, and architectural designs in Ampitiya.",
-    content: "Ampitiya's scenic hillsides require experienced structural engineers who understand soil stabilization and slope foundation techniques. Quora Builder is the trusted contractor for Ampitiya hillside builds."
+    content: "Ampitiya's scenic hillsides require experienced structural engineers who understand soil stabilization and slope foundation techniques. Quora Builders is the trusted contractor for Ampitiya hillside builds."
   },
   {
     slug: "digana",
     name: "Digana",
     title: "Home Construction & Villa Builders in Digana, Kandy",
+    metaTitle: "Home Construction & Villa Builders in Digana, Kandy",
+    metaDesc: "Luxury home and villa construction near Victoria Lake and Golf Resort in Digana. Eco-friendly architectural building by Quora Builders.",
     shortDesc: "Luxury home and villa construction near Victoria Lake and Golf Resort in Digana.",
-    content: "Digana is famous for premium residential properties and holiday homes. Quora Builder delivers eco-friendly architectural designs and quality construction suited for Digana's serene environment."
+    content: "Digana is famous for premium residential properties and holiday homes. Quora Builders delivers eco-friendly architectural designs and quality construction suited for Digana's serene environment."
   },
   {
     slug: "kadugannawa",
     name: "Kadugannawa",
     title: "House Construction in Kadugannawa, Kandy",
+    metaTitle: "House Construction in Kadugannawa, Kandy",
+    metaDesc: "Residential home builders, structural engineering, and home renovation services in Kadugannawa by Quora Builders.",
     shortDesc: "Residential home builders and structural engineering services in Kadugannawa.",
-    content: "Quora Builder extends full house construction and renovation services to property owners in Kadugannawa, ensuring high safety standards and durable construction."
+    content: "Quora Builders extends full house construction and renovation services to property owners in Kadugannawa, ensuring high safety standards and durable construction."
   }
 ];
 
@@ -374,8 +460,10 @@ export const GUIDES = [
   {
     slug: "cost-to-build-2000-sqft-house-kandy",
     title: "How Much Does It Cost to Build a 2,000 Sq Ft House in Kandy?",
+    metaTitle: "Cost to Build a 2,000 Sq Ft House in Kandy (2026 Breakdown)",
+    metaDesc: "Complete 2026 budget breakdown for building a 2,000 sq ft two-storey house in Kandy, Sri Lanka, including foundation, structural frame, and finishing costs.",
     date: "2026-01-15",
-    author: "Quora Builder Engineering Team",
+    author: "Quora Builders Engineering Team",
     excerpt: "A complete budget breakdown for building a 2,000 square foot two-storey house in Kandy in 2026, including foundation, structural frame, roofing, and finishing costs.",
     readTime: "6 min read",
     content: [
@@ -384,14 +472,16 @@ export const GUIDES = [
       "1. Land Topography: Flat land in Kundasale or Katugastota requires standard column footings, whereas steep slopes in Ampitiya or Akurana require earthwork excavation and concrete retaining walls.",
       "2. Structural Materials: High-tensile steel rebars, quality cement, and solid red brick vs cement blocks.",
       "3. Finishing Level: Porcelain floor tiles, teak door frames, and custom pantry units versus basic cement or ceramic finishes.",
-      "Quora Builder provides itemized Bill of Quantities (BOQ) with transparent price guarantees so homeowners can manage their budget without surprise expenses."
+      "Quora Builders provides itemized Bill of Quantities (BOQ) with transparent price guarantees so homeowners can manage their budget without surprise expenses."
     ]
   },
   {
     slug: "sloped-land-construction-kandy",
     title: "Things to Check Before Building a House on Sloped Land in Kandy",
+    metaTitle: "Building on Sloped Land in Kandy: Essential Engineering Guide",
+    metaDesc: "Essential geotechnical considerations, soil testing tips, retaining wall designs, and drainage management for hillside home construction in Kandy.",
     date: "2026-02-01",
-    author: "Quora Builder Structural Engineering Department",
+    author: "Quora Builders Structural Engineering Department",
     excerpt: "Essential geotechnical considerations, soil testing tips, retaining wall designs, and drainage management for hillside home construction in Kandy.",
     readTime: "7 min read",
     content: [
@@ -401,14 +491,16 @@ export const GUIDES = [
       "2. Stepped Footing & Retaining Walls: Designing concrete retaining walls with adequate weep holes and geotextile drain mats to prevent hydrostatic pressure buildup behind walls.",
       "3. Surface & Subsoil Drainage: Channeling monsoon rainwater away from foundation footings to eliminate soil erosion.",
       "4. Local Authority Approvals: Ensuring plans comply with NBRO (National Building Research Organisation) guidelines where applicable.",
-      "Quora Builder specializes in sloped land structural engineering across Kandy, ensuring your hillside villa is safe, dry, and structurally rock-solid."
+      "Quora Builders specializes in sloped land structural engineering across Kandy, ensuring your hillside villa is safe, dry, and structurally rock-solid."
     ]
   },
   {
     slug: "house-construction-process-sri-lanka",
     title: "House Construction Process in Sri Lanka: Step-by-Step Guide",
+    metaTitle: "House Construction Process in Sri Lanka: Step-by-Step Guide",
+    metaDesc: "From architectural drawings and local council approvals to foundation pouring, brickwork, and handover: complete guide to building in Sri Lanka.",
     date: "2026-02-10",
-    author: "Quora Builder Project Management",
+    author: "Quora Builders Project Management",
     excerpt: "From architectural drawings and local council approvals to foundation pouring, brickwork, and handover: step-by-step guide to building a house in Sri Lanka.",
     readTime: "8 min read",
     content: [
@@ -426,8 +518,10 @@ export const GUIDES = [
   {
     slug: "how-to-choose-construction-company-kandy",
     title: "How to Choose the Best House Construction Company in Kandy",
+    metaTitle: "How to Choose the Best House Construction Company in Kandy",
+    metaDesc: "Key questions to ask, qualifications to look for, BOQ verification, and project tracking methods when selecting a home builder in Kandy.",
     date: "2026-02-20",
-    author: "Quora Builder Advisory Team",
+    author: "Quora Builders Advisory Team",
     excerpt: "Key questions to ask, qualifications to look for, BOQ verification, and project tracking methods when selecting a home builder in Kandy.",
     readTime: "5 min read",
     content: [
@@ -437,7 +531,7 @@ export const GUIDES = [
       "2. In-House Engineering Competence: Ensure the firm employs qualified structural engineers and architects rather than unverified sub-contractors.",
       "3. Transparent Fixed BOQ Contracts: Beware of unrealistically low preliminary bids that hide essential finishing costs.",
       "4. Safety & Insurance Coverage: Verify workers' safety compliance and contractor liability coverage.",
-      "Quora Builder invites clients to tour our active project sites in Kandy and review detailed BOQs prior to signing contract agreements."
+      "Quora Builders invites clients to tour our active project sites in Kandy and review detailed BOQs prior to signing contract agreements."
     ]
   }
 ];
