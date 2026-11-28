@@ -63,8 +63,8 @@ export default function ServiceDetail() {
   return (
     <PageWrapper>
       <SEO
-        title={`${service.title} in Kandy, Sri Lanka`}
-        description={`${service.shortDesc} Expert ${service.title.toLowerCase()} services in Kandy by Quora Builder.`}
+        title={service.metaTitle || `${service.title} in Kandy, Sri Lanka`}
+        description={service.metaDesc || `${service.shortDesc} Expert ${service.title.toLowerCase()} services in Kandy by Quora Builders.`}
         canonical={`/services/${service.slug}`}
         schema={faqSchema ? [serviceSchema, faqSchema] : serviceSchema}
       />

@@ -5,7 +5,7 @@ import SectionTitle from '../components/SectionTitle';
 import ContactForm from '../components/ContactForm';
 import PageWrapper from '../components/PageWrapper';
 import SEO from '../components/SEO';
-import { COMPANY } from '../config/company';
+import { COMPANY, HOME_CONSTRUCTION_BUSINESS_SCHEMA } from '../config/company';
 
 export default function Contact() {
   const [activeFaq, setActiveFaq] = useState(null);
@@ -80,10 +80,10 @@ export default function Contact() {
   return (
     <PageWrapper>
       <SEO
-        title="Contact Quora Builder | Kandy Office & Consultation"
-        description="Contact Quora Builder in Akurana, Kandy. Call +94 77 302 0979 or email Quorabuilders@gmail.com for house construction consultations, BOQ estimates, and site assessments."
+        title="Contact Quora Builders | Kandy Office & Free Consultation"
+        description="Contact Quora Builders in Akurana, Kandy. Call +94 77 302 0979 or email info@quorabuilders.com for house construction consultations, BOQ estimates, and site assessments."
         canonical="/contact"
-        schema={faqSchema}
+        schema={[HOME_CONSTRUCTION_BUSINESS_SCHEMA, faqSchema]}
       />
 
       {/* Sub-Hero Header */}

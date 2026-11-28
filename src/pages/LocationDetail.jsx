@@ -19,8 +19,8 @@ export default function LocationDetail() {
   return (
     <PageWrapper>
       <SEO
-        title={`${locationItem.title} | Quora Builder`}
-        description={`${locationItem.shortDesc} Reliable house construction and engineering by Quora Builder in ${locationItem.name}, Kandy.`}
+        title={locationItem.metaTitle || `${locationItem.title} | Quora Builders`}
+        description={locationItem.metaDesc || `${locationItem.shortDesc} Reliable house construction and engineering by Quora Builders in ${locationItem.name}, Kandy.`}
         canonical={`/locations/${locationItem.slug}`}
       />
 

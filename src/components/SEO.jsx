@@ -10,13 +10,17 @@ export default function SEO({
   schema = null
 }) {
   const fullTitle = title
-    ? `${title} | ${COMPANY.name}`
-    : `${COMPANY.name} | House Construction & Engineering in Kandy, Sri Lanka`;
+    ? (title.includes('Quora Builder') ? title : `${title} | Quora Builders`)
+    : `Quora Builders | House Construction & Engineering in Kandy, Sri Lanka`;
 
   const metaDescription = description || COMPANY.description;
-  const canonicalUrl = canonical
-    ? `${COMPANY.url}${canonical}`
-    : `${COMPANY.url}${window.location.pathname}`;
+
+  // Ensure clean canonical URL pointing strictly to https://quorabuilders.com
+  const cleanCanonical = canonical
+    ? (canonical === '/' ? '/' : (canonical.startsWith('/') ? canonical : `/${canonical}`))
+    : (typeof window !== 'undefined' ? (window.location.pathname === '/' ? '/' : window.location.pathname) : '/');
+
+  const canonicalUrl = `${COMPANY.url}${cleanCanonical}`;
 
   useEffect(() => {
     // 1. Update Title
@@ -42,7 +46,7 @@ export default function SEO({
     updateMetaTag('meta[property="og:type"]', 'property', 'og:type', type);
     updateMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     updateMetaTag('meta[property="og:image"]', 'property', 'og:image', image);
-    updateMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', COMPANY.name);
+    updateMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', 'Quora Builders');
 
     // 4. Twitter Card Meta Tags
     updateMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
@@ -63,69 +67,52 @@ export default function SEO({
     const scriptId = 'qb-jsonld-schema';
     let scriptElement = document.getElementById(scriptId);
 
-    const defaultSchemas = [
-      {
-        "@context": "https://schema.org",
-        "@type": ["HouseBuilder", "GeneralContractor", "LocalBusiness"],
-        "@id": `${COMPANY.url}/#organization`,
-        "name": COMPANY.name,
-        "legalName": COMPANY.legalName,
-        "description": COMPANY.description,
-        "url": COMPANY.url,
-        "telephone": COMPANY.phone,
-        "email": COMPANY.email,
-        "image": image,
-        "priceRange": "$$$",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": COMPANY.address.streetAddress,
-          "addressLocality": COMPANY.address.addressLocality,
-          "addressRegion": COMPANY.address.addressRegion,
-          "postalCode": COMPANY.address.postalCode,
-          "addressCountry": COMPANY.address.addressCountry
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": COMPANY.geo.latitude,
-          "longitude": COMPANY.geo.longitude
-        },
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "08:00",
-          "closes": "18:00"
-        },
-        "areaServed": [
-          { "@type": "AdministrativeArea", "name": "Kandy" },
-          { "@type": "AdministrativeArea", "name": "Peradeniya" },
-          { "@type": "AdministrativeArea", "name": "Katugastota" },
-          { "@type": "AdministrativeArea", "name": "Kundasale" },
-          { "@type": "AdministrativeArea", "name": "Ampitiya" },
-          { "@type": "AdministrativeArea", "name": "Digana" },
-          { "@type": "AdministrativeArea", "name": "Kadugannawa" }
-        ],
-        "sameAs": [
-          COMPANY.socials.facebook,
-          COMPANY.socials.tiktok,
-          COMPANY.socials.instagram
-        ]
+    if (schema) {
+      const schemasToInject = Array.isArray(schema) ? schema : [schema];
+      if (!scriptElement) {
+        scriptElement = document.createElement('script');
+        scriptElement.id = scriptId;
+        scriptElement.type = 'application/ld+json';
+        document.head.appendChild(scriptElement);
       }
-    ];
-
-    const schemasToInject = schema
-      ? Array.isArray(schema) ? [...defaultSchemas, ...schema] : [...defaultSchemas, schema]
-      : defaultSchemas;
-
-    if (!scriptElement) {
-      scriptElement = document.createElement('script');
-      scriptElement.id = scriptId;
-      scriptElement.type = 'application/ld+json';
-      document.head.appendChild(scriptElement);
+      scriptElement.textContent = JSON.stringify(schemasToInject);
+    } else if (scriptElement) {
+      scriptElement.remove();
     }
-
-    scriptElement.textContent = JSON.stringify(schemasToInject);
-
   }, [fullTitle, metaDescription, canonicalUrl, type, image, schema]);
 
-  return null;
+  // React 19 native document metadata hoisting
+  return (
+    <>
+      <title>{fullTitle}</title>
+      <meta name="description" content={metaDescription} />
+
+      {/* Open Graph */}
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:type" content={type} />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:image" content={image} />
+      <meta property="og:site_name" content="Quora Builders" />
+
+      {/* Twitter */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={metaDescription} />
+      <meta name="twitter:image" content={image} />
+
+      {/* Canonical */}
+      <link rel="canonical" href={canonicalUrl} />
+
+      {/* Structured Data Script Tag */}
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(Array.isArray(schema) ? schema : [schema])
+          }}
+        />
+      )}
+    </>
+  );
 }

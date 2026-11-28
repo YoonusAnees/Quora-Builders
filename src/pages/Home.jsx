@@ -10,7 +10,7 @@ import ServiceCard from '../components/ServiceCard';
 import ProjectCard from '../components/ProjectCard';
 import PageWrapper from '../components/PageWrapper';
 import SEO from '../components/SEO';
-import { COMPANY, PROJECTS, SERVICES, LOCATIONS } from '../config/company';
+import { COMPANY, PROJECTS, SERVICES, LOCATIONS, HOME_CONSTRUCTION_BUSINESS_SCHEMA } from '../config/company';
 import heroImg from '../assets/Hero.jpg';
 import aboutImg from '../assets/aboutquora.png';
 
@@ -49,8 +49,9 @@ export default function Home() {
     <PageWrapper>
       <SEO
         title="House Construction & Engineering in Kandy, Sri Lanka"
-        description="Quora Builder is a top house construction company in Kandy, Sri Lanka. Specialized in custom luxury homes, sloped land foundation engineering, and turnkey building."
+        description="Quora Builders is a premier house construction and civil engineering firm in Kandy, Sri Lanka. Specialized in custom luxury homes, sloped land foundation engineering, and turnkey building."
         canonical="/"
+        schema={HOME_CONSTRUCTION_BUSINESS_SCHEMA}
       />
 
       {/* Hero Section */}
