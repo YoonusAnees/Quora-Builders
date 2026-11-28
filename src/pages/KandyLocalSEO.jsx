@@ -16,15 +16,15 @@ export default function KandyLocalSEO() {
       a: "Kandy's hilly topography, varying soil strata (rock vs clay), and high monsoon rainfall require specialized geotechnical soil testing, stepped foundation footings, and reinforced concrete retaining walls to ensure structural stability."
     },
     {
-      q: "Does Quora Builder handle Kandy Municipal Council and Pradeshiya Sabha plan approvals?",
+      q: "Does Quora Builders handle Kandy Municipal Council and Pradeshiya Sabha plan approvals?",
       a: "Yes. Our team prepares all architectural drawings, structural engineering stability certificates, and land survey documents required for local authority and NBRO approvals in Kandy."
     },
     {
-      q: "How does Quora Builder determine house construction costs in Kandy?",
+      q: "How does Quora Builders determine house construction costs in Kandy?",
       a: "We provide an itemized Bill of Quantities (BOQ) covering site preparation, foundation engineering, superstructure, roofing, utility wiring, tiling, and painting with transparent price guarantees."
     },
     {
-      q: "Can Quora Builder construct a house on a steep hillside plot in Kandy?",
+      q: "Can Quora Builders construct a house on a steep hillside plot in Kandy?",
       a: "Yes, slope-engineered house construction is our core specialization. We design stepped foundations, earth retaining walls, and subsoil drainage channels to convert challenging hill plots into luxury homes."
     }
   ];
@@ -33,7 +33,7 @@ export default function KandyLocalSEO() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "House Construction in Kandy, Sri Lanka | Quora Builder",
+      "name": "House Construction in Kandy, Sri Lanka | Quora Builders",
       "description": "Premier house construction company in Kandy, Sri Lanka. Specialized in custom luxury homes, sloped land structural engineering, architectural design, and turnkey building.",
       "url": `${COMPANY.url}/house-construction-kandy`
     },
@@ -55,7 +55,7 @@ export default function KandyLocalSEO() {
     <PageWrapper>
       <SEO
         title="House Construction in Kandy, Sri Lanka | Best House Builders"
-        description="Quora Builder is a leading house construction company in Kandy, Sri Lanka. Specialized in architectural design, hillside foundation engineering, and luxury family home builds."
+        description="Quora Builders is a leading house construction company in Kandy, Sri Lanka. Specialized in architectural design, hillside foundation engineering, and luxury family home builds."
         canonical="/house-construction-kandy"
         schema={pageSchema}
       />
@@ -75,7 +75,7 @@ export default function KandyLocalSEO() {
             House Construction in <span className="text-accent">Kandy, Sri Lanka</span>
           </h1>
           <p className="text-gray-300 max-w-3xl text-sm md:text-base leading-relaxed font-medium">
-            Quora Builder is a premier house construction and structural engineering firm in Kandy. We design and build custom residential homes tailored to Kandy’s unique terrain, climate, and local authority requirements.
+            Quora Builders is a premier house construction and structural engineering firm in Kandy. We design and build custom residential homes tailored to Kandy’s unique terrain, climate, and local authority requirements.
           </p>
           <div className="pt-4 flex flex-wrap gap-4">
             <Link
@@ -94,7 +94,7 @@ export default function KandyLocalSEO() {
         </div>
       </section>
 
-      {/* Why Choose Quora Builder in Kandy */}
+      {/* Why Choose Quora Builders in Kandy */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -111,7 +111,7 @@ export default function KandyLocalSEO() {
                 Building a house in Kandy requires more than standard brick-and-mortar techniques. Kandy’s hill country geology demands thorough soil core analysis, reinforced concrete retaining structures, and precision rainwater drainage management.
               </p>
               <p className="text-neutral-muted text-base leading-relaxed">
-                At Quora Builder, our chartered engineers and architects combine modern building technologies with deep local knowledge of Kandy’s micro-climates, municipal council bylaws, and material supply chains.
+                At Quora Builders, our chartered engineers and architects combine modern building technologies with deep local knowledge of Kandy’s micro-climates, municipal council bylaws, and material supply chains.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -135,7 +135,7 @@ export default function KandyLocalSEO() {
               <div className="relative rounded-xl overflow-hidden shadow-2xl border-4 border-white">
                 <img
                   src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200"
-                  alt="House Construction site in Kandy by Quora Builder"
+                  alt="House Construction site in Kandy by Quora Builders"
                   className="w-full h-[480px] object-cover"
                 />
                 <div className="absolute bottom-6 right-6 bg-primary text-white p-6 rounded-lg shadow-xl max-w-[220px]">

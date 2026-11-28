@@ -71,7 +71,7 @@ export default function ProjectDetail() {
               <div className="rounded-lg overflow-hidden shadow-2xl border border-gray-100">
                 <img
                   src={project.image}
-                  alt={`Quora Builder completed project ${project.title} in ${project.location}`}
+                  alt={`Quora Builders completed project ${project.title} in ${project.location}`}
                   className="w-full h-[450px] object-cover"
                 />
               </div>
@@ -87,7 +87,7 @@ export default function ProjectDetail() {
               {/* Services Provided */}
               {project.servicesProvided && (
                 <div className="space-y-4 pt-2">
-                  <h3 className="text-xl font-bold text-primary">Services Provided by Quora Builder</h3>
+                  <h3 className="text-xl font-bold text-primary">Services Provided by Quora Builders</h3>
                   <div className="flex flex-wrap gap-2">
                     {project.servicesProvided.map((service, idx) => (
                       <span key={idx} className="bg-primary text-accent text-xs font-bold px-4 py-2 rounded-full shadow-sm">

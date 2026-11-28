@@ -64,14 +64,14 @@ export default function Footer() {
           <div className="space-y-6">
             <Link to="/" className="flex items-center space-x-2">
               <div className="h-10 w-10 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center shadow-sm overflow-hidden">
-                <img src={logo} alt="Quora Builder Logo" className="h-full w-full object-cover" />
+                <img src={logo} alt="Quora Builders Logo" className="h-full w-full object-cover" />
               </div>
               <span className="font-extrabold text-lg tracking-wider text-white">
-                QUORA<span className="text-accent">BUILDER</span>
+                QUORA<span className="text-accent">BUILDERS</span>
               </span>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Quora Builder is a premier house construction and structural engineering firm in Kandy, Sri Lanka. Dedicated to high-quality craftsmanship, hillside foundation stability, and transparent client relationships.
+              Quora Builders is a premier house construction and structural engineering firm in Kandy, Sri Lanka. Dedicated to high-quality craftsmanship, hillside foundation stability, and transparent client relationships.
             </p>
 
             {/* Socials */}
@@ -107,7 +107,7 @@ export default function Footer() {
                 { name: 'Construction Cost Guide 2026', path: '/house-construction-cost-kandy' },
                 { name: 'Services', path: '/services' },
                 { name: 'Project Portfolio', path: '/projects' },
-                { name: 'About Quora Builder', path: '/about' },
+                { name: 'About Quora Builders', path: '/about' },
                 { name: 'Contact Us', path: '/contact' }
               ].map((link) => (
                 <li key={link.path}>

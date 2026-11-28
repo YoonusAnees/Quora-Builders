@@ -74,14 +74,14 @@ export default function GuideDetail() {
           <div className="bg-neutral-light border-l-4 border-accent p-8 rounded-r-lg space-y-4 my-12">
             <h3 className="text-2xl font-black text-primary">Need Expert Construction Advice in Kandy?</h3>
             <p className="text-neutral-muted text-sm leading-relaxed">
-              Quora Builder offers site assessments, architectural drawings, and fixed BOQ estimations across Kandy. Speak directly to our structural engineers today.
+              Quora Builders offers site assessments, architectural drawings, and fixed BOQ estimations across Kandy. Speak directly to our structural engineers today.
             </p>
             <div className="pt-2 flex flex-wrap gap-4">
               <Link
                 to="/contact"
                 className="bg-primary hover:bg-primary-light text-white font-bold px-6 py-3 rounded text-sm transition-colors"
               >
-                Contact Quora Builder
+                Contact Quora Builders
               </Link>
               <a
                 href={`tel:${COMPANY.phoneRaw}`}

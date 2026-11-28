@@ -80,7 +80,7 @@ export default function About() {
       speaker: "Quora Lead Civil Engineer",
       metricValue: "3",
       metricLabel: "Founding Engineers",
-      story: "Quora Builder was established in Akurana, Kandy by experienced civil and structural engineers who recognized a critical need in local house construction: bridging the gap between architectural blueprints, slope foundation engineering, and site execution. We established a firm commitment to zero safety incidents and fixed BOQ transparency.",
+      story: "Quora Builders was established in Akurana, Kandy by experienced civil and structural engineers who recognized a critical need in local house construction: bridging the gap between architectural blueprints, slope foundation engineering, and site execution. We established a firm commitment to zero safety incidents and fixed BOQ transparency.",
       highlights: [
         "First geotechnical site survey completed in Akurana with 100% precision.",
         "Established specialized slope foundation engineering standards for Kandy hills.",
@@ -98,7 +98,7 @@ export default function About() {
       speaker: "Senior Structural Project Lead",
       metricValue: "15+",
       metricLabel: "Homes Constructed",
-      story: "By 2021, Quora Builder expanded operations into Peradeniya, Katugastota, and Kundasale. Our engineering team developed specialized stepped pile footings and reinforced concrete retaining walls, enabling homeowners to build luxury villas safely on steep hillside terrain.",
+      story: "By 2021, Quora Builders expanded operations into Peradeniya, Katugastota, and Kundasale. Our engineering team developed specialized stepped pile footings and reinforced concrete retaining walls, enabling homeowners to build luxury villas safely on steep hillside terrain.",
       highlights: [
         "Delivered flagship 3,200 sq ft luxury villa in Akurana ahead of deadline.",
         "Maintained 100% zero-accident safety record across active project sites.",
@@ -134,7 +134,7 @@ export default function About() {
       speaker: "Quora Executive Management",
       metricValue: "25+",
       metricLabel: "Completed Landmarks",
-      story: "Today, Quora Builder stands as a leading house construction and structural engineering firm in Kandy, Sri Lanka. With active project sites in Digana, Ampitiya, Kadugannawa, and Katugastota, our team continues to build durable, beautiful homes engineered for generations.",
+      story: "Today, Quora Builders stands as a leading house construction and structural engineering firm in Kandy, Sri Lanka. With active project sites in Digana, Ampitiya, Kadugannawa, and Katugastota, our team continues to build durable, beautiful homes engineered for generations.",
       highlights: [
         "Over 25 completed luxury and family residences across Kandy.",
         "Maintained 100% on-time handover record.",

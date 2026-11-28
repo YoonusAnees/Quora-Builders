@@ -146,7 +146,7 @@ export default function ServiceDetail() {
                   <span className="text-accent font-extrabold text-xs uppercase tracking-wider block">CONSULT OUR ENGINEERS</span>
                   <h3 className="text-2xl font-black">Planning {service.title} in Kandy?</h3>
                   <p className="text-gray-300 text-xs md:text-sm leading-relaxed">
-                    Contact Quora Builder today for a free site assessment, BOQ estimation, or architectural blueprint consultation.
+                    Contact Quora Builders today for a free site assessment, BOQ estimation, or architectural blueprint consultation.
                   </p>
                 </div>
 

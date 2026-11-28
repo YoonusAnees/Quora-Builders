@@ -20,7 +20,7 @@ export default function ProjectCard({ image, title, location, category, descript
         }}
         transition={{ duration: 0.5, ease: "easeOut" }}
         src={image}
-        alt={`Project ${title} in ${location} by Quora Builder`}
+        alt={`Project ${title} in ${location} by Quora Builders`}
         className="w-full h-full object-cover select-none"
         loading="lazy"
       />

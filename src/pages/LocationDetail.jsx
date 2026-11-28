@@ -58,7 +58,7 @@ export default function LocationDetail() {
               </p>
 
               <div className="bg-neutral-light border border-gray-150 rounded-lg p-6 space-y-4">
-                <h3 className="text-xl font-bold text-primary">Why Build in {locationItem.name} with Quora Builder?</h3>
+                <h3 className="text-xl font-bold text-primary">Why Build in {locationItem.name} with Quora Builders?</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold">
                   <div className="flex items-center space-x-2">
                     <CheckCircle2 className="h-4 w-4 text-accent shrink-0" />
@@ -84,7 +84,7 @@ export default function LocationDetail() {
               <div className="bg-primary text-white rounded-lg p-6 space-y-6 shadow-xl sticky top-28">
                 <h3 className="text-2xl font-black">Build in {locationItem.name}</h3>
                 <p className="text-gray-300 text-xs md:text-sm leading-relaxed">
-                  Have a plot of land in {locationItem.name}? Contact Quora Builder for a free on-site engineering assessment and blueprint estimation.
+                  Have a plot of land in {locationItem.name}? Contact Quora Builders for a free on-site engineering assessment and blueprint estimation.
                 </p>
 
                 <div className="space-y-3 pt-2">

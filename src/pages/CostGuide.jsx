@@ -158,7 +158,7 @@ export default function CostGuide() {
                   <span className="text-accent font-extrabold text-xs uppercase tracking-wider block">ACCURATE BOQ ESTIMATION</span>
                   <h3 className="text-2xl font-black">Get an Itemized Cost Estimation</h3>
                   <p className="text-gray-300 text-xs md:text-sm leading-relaxed">
-                    Have blueprints or land dimensions ready? Contact Quora Builder for a line-item BOQ quotation tailored to your exact plot in Kandy.
+                    Have blueprints or land dimensions ready? Contact Quora Builders for a line-item BOQ quotation tailored to your exact plot in Kandy.
                   </p>
                 </div>
 

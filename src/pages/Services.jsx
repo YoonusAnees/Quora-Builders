@@ -21,7 +21,7 @@ export default function Services() {
     <PageWrapper>
       <SEO
         title="House Construction & Architectural Services in Kandy"
-        description="Explore Quora Builder's construction services in Kandy: custom house construction, architectural 3D design, hillside structural engineering, renovation, and project management."
+        description="Explore Quora Builders' construction services in Kandy: custom house construction, architectural 3D design, hillside structural engineering, renovation, and project management."
         canonical="/services"
       />
 
@@ -40,7 +40,7 @@ export default function Services() {
             Our Construction <span className="text-accent">Services</span>
           </h1>
           <p className="text-gray-300 max-w-2xl text-sm md:text-base leading-relaxed font-medium">
-            From initial geotechnical soil testing and 3D architectural blueprints to foundation pouring, roofing, and fine handovers, Quora Builder provides complete contracting capabilities in Kandy.
+            From initial geotechnical soil testing and 3D architectural blueprints to foundation pouring, roofing, and fine handovers, Quora Builders provides complete contracting capabilities in Kandy.
           </p>
         </div>
       </section>

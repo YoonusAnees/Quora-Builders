@@ -19,7 +19,7 @@ export default function Projects() {
     <PageWrapper>
       <SEO
         title="Completed Projects Portfolio | House Construction Kandy"
-        description="Browse Quora Builder's portfolio of completed residential houses, luxury villas, and hillside builds across Kandy, Peradeniya, Katugastota, and Kundasale."
+        description="Browse Quora Builders' portfolio of completed residential houses, luxury villas, and hillside builds across Kandy, Peradeniya, Katugastota, and Kundasale."
         canonical="/projects"
       />
 
