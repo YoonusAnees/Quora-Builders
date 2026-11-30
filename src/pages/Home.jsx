@@ -11,8 +11,9 @@ import ProjectCard from '../components/ProjectCard';
 import PageWrapper from '../components/PageWrapper';
 import SEO from '../components/SEO';
 import { COMPANY, PROJECTS, SERVICES, LOCATIONS, HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA } from '../config/company';
-import heroImg from '../assets/Hero.jpg';
-import aboutImg from '../assets/aboutquora.png';
+import heroImg from '../assets/Hero.webp';
+import aboutImg from '../assets/aboutquora.webp';
+import GoogleReviews from '../components/GoogleReviews';
 
 export default function Home() {
   const aboutPoints = [
@@ -102,6 +103,10 @@ export default function Home() {
                   src={aboutImg}
                   alt="House construction site in Kandy by Quora Builders"
                   className="w-full h-[450px] object-cover"
+                  loading="lazy"
+                  decoding="async"
+                  width="600"
+                  height="450"
                 />
                 <div className="absolute bottom-6 right-6 bg-accent text-primary p-6 rounded shadow-xl text-center max-w-[160px]">
                   <div className="text-3xl font-black">7+</div>
@@ -365,7 +370,7 @@ export default function Home() {
             </div>
 
             <div className="w-full">
-              <div className="elfsight-app-0749d319-698e-497a-9a01-f2b10aae7743" data-elfsight-app-lazy></div>
+              <GoogleReviews />
             </div>
           </motion.div>
         </div>

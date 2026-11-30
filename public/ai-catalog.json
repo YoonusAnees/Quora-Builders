@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ard.spec.org/schema/v1/ai-catalog.json",
+  "version": "1.0.0",
+  "provider": {
+    "name": "Quora Builders",
+    "url": "https://quorabuilders.com",
+    "description": "House construction, architectural planning, and civil engineering company in Akurana, Kandy, Sri Lanka.",
+    "contact": {
+      "email": "info@quorabuilders.com",
+      "phone": "+94773020979"
+    },
+    "location": {
+      "city": "Akurana",
+      "district": "Kandy",
+      "region": "Central Province",
+      "country": "LK"
+    }
+  },
+  "resources": [
+    {
+      "id": "llms-txt",
+      "type": "documentation",
+      "title": "Quora Builders LLM Site Summary",
+      "url": "https://quorabuilders.com/llms.txt",
+      "mediaType": "text/markdown"
+    },
+    {
+      "id": "sitemap",
+      "type": "sitemap",
+      "title": "XML Sitemap",
+      "url": "https://quorabuilders.com/sitemap.xml",
+      "mediaType": "application/xml"
+    },
+    {
+      "id": "services-overview",
+      "type": "webpage",
+      "title": "House Construction & Civil Engineering Services in Kandy",
+      "url": "https://quorabuilders.com/house-construction-kandy",
+      "mediaType": "text/html"
+    },
+    {
+      "id": "cost-guide",
+      "type": "webpage",
+      "title": "Sri Lanka House Construction Cost Guide",
+      "url": "https://quorabuilders.com/costs",
+      "mediaType": "text/html"
+    }
+  ]
+}

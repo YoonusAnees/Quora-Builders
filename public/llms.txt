@@ -1,0 +1,25 @@
+# Quora Builders
+
+> Residential house construction, architectural design, and civil engineering company based in Akurana, Kandy, Sri Lanka. Serving Kandy, Peradeniya, Katugastota, Kundasale, Ampitiya, Digana, and Kadugannawa.
+
+## Core Pages
+- [Home](https://quorabuilders.com/): Overview of residential construction services, completed builds, and client reviews in Kandy.
+- [House Construction in Kandy](https://quorabuilders.com/house-construction-kandy): Turnkey home building, structural engineering, and contracting across Kandy District.
+- [Services](https://quorabuilders.com/services): Architectural planning, BOQ estimation, structural works, renovations, and project management.
+- [Projects](https://quorabuilders.com/projects): Portfolio of completed residential and commercial construction projects in Central Province.
+- [Construction Cost Guide](https://quorabuilders.com/costs): Per-square-foot building rates and material cost breakdowns in Sri Lanka.
+- [About Quora Builders](https://quorabuilders.com/about): Company background, engineering standards, and Akurana office details.
+- [Contact](https://quorabuilders.com/contact): Request a site visit, BOQ estimate, or consultation in Kandy.
+
+## Service Locations
+- [House Construction in Peradeniya](https://quorabuilders.com/locations/peradeniya): Local residential building services in Peradeniya.
+- [House Construction in Katugastota](https://quorabuilders.com/locations/katugastota): Local residential building services in Katugastota.
+- [House Construction in Kundasale](https://quorabuilders.com/locations/kundasale): Local residential building services in Kundasale.
+- [House Construction in Ampitiya](https://quorabuilders.com/locations/ampitiya): Local residential building services in Ampitiya.
+- [House Construction in Digana](https://quorabuilders.com/locations/digana): Local residential building services in Digana.
+- [House Construction in Kadugannawa](https://quorabuilders.com/locations/kadugannawa): Local residential building services in Kadugannawa.
+
+## Contact
+- **Location:** Akurana, Kandy, Central Province, Sri Lanka
+- **Email:** info@quorabuilders.com
+- **Phone:** +94 77 302 0979 / +94 76 131 0771

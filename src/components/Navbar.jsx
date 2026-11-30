@@ -65,7 +65,7 @@ export default function Navbar() {
             <Link to="/" className="flex items-center gap-4 shrink-0">
               <div className="h-16 w-16 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center shadow-sm">
                 {/* <Building2 className="h-8 w-8 text-yellow-600" /> */}
-                <img src={logo} alt="Logo" className="h-full w-full" />
+                <img src={logo} alt="Logo" className="h-full w-full" width="80" height="80" />
               </div>
 
               <div>
@@ -81,10 +81,10 @@ export default function Navbar() {
 
             <div className="flex items-center gap-4">
               {/* Ruler Menu */}
-              <div className="relative flex items-center bg-yellow-500 rounded-md shadow-2xl border border-yellow-700 overflow-hidden">
+              <div className="relative flex items-center bg-yellow-500 rounded-md shadow-2xl border border-neutral-950/20 overflow-hidden">
                 <div className="h-20 w-20 bg-gradient-to-r from-gray-900 to-gray-600 flex items-center justify-center">
                   {/* <Hammer className="h-8 w-8 text-yellow-400" /> */}
-                  <img src={logo} alt="Logo" className="h-full w-full" />
+                  <img src={logo} alt="Logo" className="h-full w-full" width="80" height="80" />
                 </div>
 
                 <div className="absolute inset-y-0 left-20 right-0 pointer-events-none opacity-60">
@@ -92,7 +92,7 @@ export default function Navbar() {
                     {Array.from({ length: 50 }).map((_, i) => (
                       <span
                         key={i}
-                        className={`w-[10px] border-l border-black/40 ${i % 4 === 0 ? "h-8" : i % 2 === 0 ? "h-5" : "h-3"
+                        className={`w-[10px] border-l border-neutral-950/30 ${i % 4 === 0 ? "h-8" : i % 2 === 0 ? "h-5" : "h-3"
                           }`}
                       />
                     ))}
@@ -108,19 +108,23 @@ export default function Navbar() {
                         key={link.path}
                         to={link.path}
                         className={({ isActive }) =>
-                          `group h-20 min-w-[92px] px-2 flex flex-col items-center justify-center gap-1 text-xs font-black uppercase tracking-wide transition-all duration-300 ${isActive
-                            ? "text-white"
-                            : "text-[#07111f] hover:text-white"
+                          `group h-16 min-w-[88px] my-auto px-2 rounded-md flex flex-col items-center justify-center gap-1 text-xs font-black uppercase tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 ${isActive
+                            ? "bg-neutral-950 text-yellow-400 shadow-md"
+                            : "text-neutral-950 hover:text-black hover:bg-yellow-400"
                           }`
                         }
                       >
                         {({ isActive }) => (
                           <>
-                            <Icon className="h-6 w-6" />
-                            <span>{link.name}</span>
+                            <Icon className={`h-5 w-5 ${isActive ? "text-yellow-400" : "text-neutral-950 group-hover:text-black"}`} />
+                            <span className={isActive ? "text-yellow-400" : "text-neutral-950 group-hover:text-black"}>
+                              {link.name}
+                            </span>
                             <span
-                              className={`h-[3px] rounded-full bg-black transition-all duration-300 ${isActive ? "w-10" : "w-0 group-hover:w-10"
-                                }`}
+                              className={`h-[2px] rounded-full transition-all duration-200 ${isActive
+                                ? "w-8 bg-yellow-400"
+                                : "w-0 bg-neutral-950 group-hover:w-8"
+                              }`}
                             />
                           </>
                         )}
@@ -129,7 +133,7 @@ export default function Navbar() {
                   })}
                 </div>
 
-                <div className="h-20 w-8 bg-gradient-to-l from-gray-600 to-gray-300 border-l border-yellow-800" />
+                <div className="h-20 w-8 bg-gradient-to-l from-gray-600 to-gray-300 border-l border-neutral-950/20" />
               </div>
 
               {/* Desktop Get Quote */}
@@ -152,7 +156,7 @@ export default function Navbar() {
             <Link to="/" className="flex items-center gap-3 min-w-0">
               <div className="text-[#07111f] p-2 rounded-md shrink-0">
                 {/* <Hammer className="h-5 w-5" /> */}
-                <img src={logo} alt="Logo" className="h-8 w-8" />
+                <img src={logo} alt="Logo" className="h-8 w-8" width="32" height="32" />
               </div>
 
               <div className="min-w-0">
@@ -197,7 +201,7 @@ export default function Navbar() {
               <div className="relative z-10 flex items-center justify-between gap-3 border-b border-white/10 pb-5">
                 <Link to="/" className="flex items-center gap-3 min-w-0">
                   <div className=" text-[#07111f] p-2 rounded-md shrink-0">
-                    <img src={logo} alt="Logo" className="h-8 w-8" />
+                    <img src={logo} alt="Logo" className="h-8 w-8" width="32" height="32" />
                   </div>
 
                   <div className="min-w-0">

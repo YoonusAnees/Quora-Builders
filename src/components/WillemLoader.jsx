@@ -138,6 +138,8 @@ export default function WillemLoader({ children }) {
                         src={logo}
                         loading="eager"
                         alt="Quora Builders Logo"
+                        width="80"
+                        height="80"
                       />
                     </div>
                   </div>

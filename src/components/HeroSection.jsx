@@ -33,6 +33,10 @@ export default function HeroSection({
           alt="Construction background"
           className="h-full w-full object-cover scale-105"
           loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          width="1920"
+          height="1080"
         />
 
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40" />
@@ -133,7 +137,7 @@ export default function HeroSection({
             behavior: "smooth",
           })
         }
-        className="absolute bottom-[15%] md:bottom-5  left-1/2 z-20 flex -translate-x-1/2 flex-col items-center text-white/60 transition-colors duration-300 hover:text-white"
+        className="absolute bottom-[15%] md:bottom-22  left-1/2 z-20 flex -translate-x-1/2 flex-col items-center text-white/60 transition-colors duration-300 hover:text-white"
       >
         <span className="mb-1 text-[10px] font-semibold uppercase tracking-wider sm:text-xs">
           Scroll Down
