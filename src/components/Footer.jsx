@@ -64,7 +64,7 @@ export default function Footer() {
           <div className="space-y-6">
             <Link to="/" className="flex items-center space-x-2">
               <div className="h-10 w-10 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center shadow-sm overflow-hidden">
-                <img src={logo} alt="Quora Builders Logo" className="h-full w-full object-cover" />
+                <img src={logo} alt="Quora Builders Logo" className="h-full w-full object-cover" width="40" height="40" />
               </div>
               <span className="font-extrabold text-lg tracking-wider text-white">
                 QUORA<span className="text-accent">BUILDERS</span>
