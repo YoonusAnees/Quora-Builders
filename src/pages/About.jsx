@@ -93,7 +93,7 @@ export default function About() {
       badge: "Chapter II: Expanding Horizons",
       title: "Hillside Residence Breakthroughs",
       subtitle: "Constructing multi-storey family homes across Kandy's prime suburbs.",
-      image: "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=1200",
+      image: "https://res.cloudinary.com/dg5tgcijn/image/upload/v1796156025/image-005_csuk5o.jpg",
       quote: "Steep topography is an engineering opportunity when foundations are anchored directly to bedrock.",
       speaker: "Senior Structural Project Lead",
       metricValue: "15+",
@@ -295,7 +295,7 @@ export default function About() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-gray-300 text-sm sm:text-lg leading-relaxed font-normal"
             >
-            Watch our history unfold page by page — from foundational blueprints to skyline landmarks.
+              Watch our history unfold page by page — from foundational blueprints to skyline landmarks.
             </motion.p>
 
             <motion.div
