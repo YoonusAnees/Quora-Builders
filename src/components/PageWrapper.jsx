@@ -40,7 +40,7 @@ export default function PageWrapper({ children }) {
   return (
     <div
       ref={containerRef}
-      className="w-full min-h-screen pt-20 flex flex-col justify-between will-change-transform"
+      className="w-full min-h-screen pt-20 flex flex-col justify-between"
     >
       {children}
     </div>
