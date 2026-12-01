@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import {
   Target,
@@ -41,6 +42,25 @@ export default function About() {
 
   // --- MODAL STATE FOR DETAILED STORY READOUT ---
   const [activeModalData, setActiveModalData] = useState(null);
+
+  useEffect(() => {
+    if (!activeModalData) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveModalData(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeModalData]);
 
   // --- SCROLL DRIVEN REFS FOR CHAPTERS & CRAFT ---
   const evolutionContainerRef = useRef(null);
@@ -93,7 +113,7 @@ export default function About() {
       badge: "Chapter II: Expanding Horizons",
       title: "Hillside Residence Breakthroughs",
       subtitle: "Constructing multi-storey family homes across Kandy's prime suburbs.",
-      image: "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=1200",
+      image: "https://res.cloudinary.com/dg5tgcijn/image/upload/v1796156025/image-005_csuk5o.jpg",
       quote: "Steep topography is an engineering opportunity when foundations are anchored directly to bedrock.",
       speaker: "Senior Structural Project Lead",
       metricValue: "15+",
@@ -295,7 +315,7 @@ export default function About() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-gray-300 text-sm sm:text-lg leading-relaxed font-normal"
             >
-            Watch our history unfold page by page — from foundational blueprints to skyline landmarks.
+              Watch our history unfold page by page — from foundational blueprints to skyline landmarks.
             </motion.p>
 
             <motion.div
@@ -739,65 +759,76 @@ export default function About() {
       {/* ----------------------------------------------------
           6. INTERACTIVE STORY DETAIL MODAL OVERLAY (MOBILE RESPONSIVE)
       ---------------------------------------------------- */}
-      <AnimatePresence>
-        {activeModalData && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
-            onClick={() => setActiveModalData(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gray-200 relative max-h-[85vh] sm:max-h-[90vh] flex flex-col"
-            >
-              <button
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activeModalData && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 h-dvh w-screen z-[120] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
                 onClick={() => setActiveModalData(null)}
-                className="absolute top-3 right-3 z-10 bg-primary/80 text-white hover:bg-accent hover:text-primary p-1.5 sm:p-2 rounded-full transition-colors cursor-pointer"
+                role="dialog"
+                aria-modal="true"
+                aria-label={activeModalData.title}
               >
-                <X className="w-4 h-4 sm:w-5 sm:h-5" />
-              </button>
-
-              {activeModalData.image && (
-                <div className="h-44 sm:h-56 relative shrink-0">
-                  <img
-                    src={activeModalData.image}
-                    alt={activeModalData.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
-                  <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-6 sm:right-6 text-white">
-                    <span className="text-accent text-[10px] sm:text-xs font-black uppercase tracking-wider block">
-                      {activeModalData.stat || "Story Detail"}
-                    </span>
-                    <h3 className="text-lg sm:text-2xl font-extrabold">{activeModalData.title}</h3>
-                    <p className="text-[11px] sm:text-xs text-gray-300 font-medium">{activeModalData.subtitle}</p>
-                  </div>
-                </div>
-              )}
-
-              <div className="p-4 sm:p-8 space-y-3 sm:space-y-4 overflow-y-auto">
-                <div className="whitespace-pre-line text-xs sm:text-sm text-neutral-dark leading-relaxed font-normal">
-                  {activeModalData.content}
-                </div>
-
-                <div className="pt-3 border-t border-gray-200 flex justify-end">
+                <motion.div
+                  initial={{ scale: 0.94, y: 16 }}
+                  animate={{ scale: 1, y: 0 }}
+                  exit={{ scale: 0.94, y: 16 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gray-200 relative max-h-[88dvh] sm:max-h-[90dvh] flex flex-col my-auto"
+                >
                   <button
+                    type="button"
                     onClick={() => setActiveModalData(null)}
-                    className="bg-primary hover:bg-primary-light text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                    aria-label="Close modal"
+                    className="absolute top-3 right-3 z-10 bg-primary/85 text-white hover:bg-accent hover:text-primary p-2 rounded-full transition-colors cursor-pointer"
                   >
-                    Close Briefing
+                    <X className="w-4 h-4 sm:w-5 sm:h-5" />
                   </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+
+                  {activeModalData.image && (
+                    <div className="h-44 sm:h-56 relative shrink-0">
+                      <img
+                        src={activeModalData.image}
+                        alt={activeModalData.title}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                      <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-6 sm:right-6 text-white">
+                        <span className="text-accent text-[10px] sm:text-xs font-black uppercase tracking-wider block">
+                          {activeModalData.stat || "Story Detail"}
+                        </span>
+                        <h3 className="text-lg sm:text-2xl font-extrabold">{activeModalData.title}</h3>
+                        <p className="text-[11px] sm:text-xs text-gray-300 font-medium">{activeModalData.subtitle}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="p-4 sm:p-8 space-y-3 sm:space-y-4 overflow-y-auto">
+                    <div className="whitespace-pre-line text-xs sm:text-sm text-neutral-dark leading-relaxed font-normal">
+                      {activeModalData.content}
+                    </div>
+
+                    <div className="pt-3 border-t border-gray-200 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setActiveModalData(null)}
+                        className="bg-primary hover:bg-primary-light text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        Close Briefing
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </PageWrapper>
   );
 }

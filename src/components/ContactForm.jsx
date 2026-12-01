@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, CheckCircle2 } from 'lucide-react';
+import CloudinaryImageUploader from './CloudinaryImageUploader';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -11,8 +12,13 @@ export default function ContactForm() {
     message: ''
   });
 
+  const [uploadedImages, setUploadedImages] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleImagesChange = useCallback((images) => {
+    setUploadedImages(images);
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -26,6 +32,11 @@ export default function ContactForm() {
 
     const phoneNumber = "94761310771"; // Your WhatsApp number
 
+    const photoSection =
+      uploadedImages.length > 0
+        ? `\n\nSite / Reference Photos:\n${uploadedImages.map((img) => `- ${img.url}`).join('\n')}`
+        : '';
+
     const message = `*New Quote Request*
 
 Full Name: ${formData.name}
@@ -34,7 +45,7 @@ Phone: ${formData.phone || "Not provided"}
 Project Type: ${formData.projectType}
 
 Project Details:
-${formData.message}`;
+${formData.message}${photoSection}`;
 
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
       message
@@ -43,7 +54,7 @@ ${formData.message}`;
     // Open WhatsApp immediately in response to user click to prevent browser popup blocking
     try {
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    } catch (err) {
+    } catch {
       // Fallback redirect in same window if blocked or fails
       window.location.href = whatsappUrl;
     }
@@ -191,6 +202,9 @@ ${formData.message}`;
             className="w-full text-sm px-4 py-3 rounded bg-neutral-light border border-gray-200 focus:outline-none focus:border-accent focus:bg-white transition-all duration-300 resize-none"
           ></textarea>
         </div>
+
+        {/* Site / Reference Photos via Cloudinary */}
+        <CloudinaryImageUploader onImagesChange={handleImagesChange} />
 
         {/* Submit button */}
         <button
