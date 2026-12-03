@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
 export default function HeroSection({
@@ -15,6 +15,19 @@ export default function HeroSection({
   const backgroundY = useTransform(scrollY, [0, 800], ["0%", "22%"]);
   const textY = useTransform(scrollY, [0, 450], [0, 80]);
   const textOpacity = useTransform(scrollY, [0, 420], [1, 0]);
+
+  // Scroll-triggered indicator: centered above bottom fade at top, glides to bottom on scroll down
+  const rawIndicatorY = useTransform(scrollY, [0, 320], [0, 92]);
+  const scrollIndicatorY = useSpring(rawIndicatorY, {
+    stiffness: 180,
+    damping: 26,
+    mass: 0.4,
+  });
+  const scrollIndicatorColor = useTransform(
+    scrollY,
+    [0, 260],
+    ["rgba(255, 255, 255, 0.75)", "rgba(11, 25, 44, 0.85)"]
+  );
 
   const wordsToAccent = ["Strong", "Future", "Foundations"];
 
@@ -124,26 +137,32 @@ export default function HeroSection({
       </div>
 
       {/* Bottom fade */}
-<div className="absolute bottom-0 left-0 right-0 z-10 h-40 sm:h-32 md:h-28 bg-gradient-to-t from-neutral-light to-transparent" />
-   
+      <div className="absolute bottom-0 left-0 right-0 z-10 h-40 sm:h-32 md:h-28 bg-gradient-to-t from-neutral-light to-transparent" />
+
       {/* Scroll indicator */}
-      <motion.button
-        type="button"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        onClick={() =>
-          window.scrollTo({
-            top: window.innerHeight - 80,
-            behavior: "smooth",
-          })
-        }
-        className="absolute bottom-[15%] md:bottom-22  left-1/2 z-20 flex -translate-x-1/2 flex-col items-center text-white/60 transition-colors duration-300 hover:text-white"
+      <motion.div
+        style={{ y: scrollIndicatorY }}
+        className="absolute bottom-[13%] md:bottom-24 left-1/2 z-20 -translate-x-1/2"
       >
-        <span className="mb-1 text-[10px] font-semibold uppercase tracking-wider sm:text-xs">
-          Scroll Down
-        </span>
-        <ChevronDown className="h-4 w-4" />
-      </motion.button>
+        <motion.button
+          type="button"
+          style={{ color: scrollIndicatorColor }}
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          onClick={() =>
+            window.scrollTo({
+              top: window.innerHeight - 80,
+              behavior: "smooth",
+            })
+          }
+          className="flex flex-col items-center cursor-pointer transition-opacity duration-300 hover:opacity-100"
+        >
+          <span className="mb-1 text-[10px] font-semibold uppercase tracking-wider sm:text-xs">
+            Scroll Down
+          </span>
+          <ChevronDown className="h-4 w-4" />
+        </motion.button>
+      </motion.div>
     </section>
   );
 }
