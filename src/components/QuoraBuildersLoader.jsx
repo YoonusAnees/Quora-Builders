@@ -102,7 +102,7 @@ const QuoraBuildersLoader = ({ children }) => {
 
                         {/* Tagline & Location */}
                         <div className="qb-sub-header">
-                            <span className="qb-subtitle">HOUSE CONSTRUCTION & ENGINEERING</span>
+                            <span className="qb-subtitle">BUILDING CONSTRUCTION & ENGINEERING</span>
                             <span className="qb-location-tag">KANDY • SRI LANKA</span>
                         </div>
 

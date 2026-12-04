@@ -20,8 +20,8 @@ export default function Services() {
   return (
     <PageWrapper>
       <SEO
-        title="House Construction & Architectural Services in Kandy"
-        description="Explore Quora Builders' construction services in Kandy: custom house construction, architectural 3D design, hillside structural engineering, renovation, and project management."
+        title="Building Construction & Architectural Services in Kandy"
+        description="Explore Quora Builders' construction services in Kandy: custom building construction, architectural 3D design, hillside structural engineering, renovation, and project management."
         canonical="/services"
       />
 
@@ -50,7 +50,7 @@ export default function Services() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle
             subtitle="ENGINEERING CAPABILITIES"
-            title="House Construction Solutions Tailored for Kandy"
+            title="Building Construction Solutions Tailored for Kandy"
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">

@@ -11,7 +11,7 @@ export default function SEO({
 }) {
   const fullTitle = title
     ? (title.includes('Quora Builder') ? title : `${title} | Quora Builders`)
-    : `Quora Builders | House Construction & Engineering in Kandy, Sri Lanka`;
+    : `Quora Builders | Building Construction & Engineering in Kandy, Sri Lanka`;
 
   const metaDescription = description || COMPANY.description;
 

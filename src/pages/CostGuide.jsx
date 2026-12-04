@@ -28,8 +28,8 @@ export default function CostGuide() {
   return (
     <PageWrapper>
       <SEO
-        title="House Construction Cost in Kandy 2026 | Rates & Budget Guide"
-        description="Comprehensive 2026 guide to house construction costs in Kandy, Sri Lanka. Breakdown of sq ft building rates, foundation costs on sloped land, and BOQ estimation tips."
+        title="Building Construction Cost in Kandy 2026 | Rates & Budget Guide"
+        description="Comprehensive 2026 guide to building construction costs in Kandy, Sri Lanka. Breakdown of sq ft building rates, foundation costs on sloped land, and BOQ estimation tips."
         canonical="/house-construction-cost-kandy"
         schema={guideSchema}
       />
@@ -46,7 +46,7 @@ export default function CostGuide() {
             <span className="text-accent uppercase tracking-widest text-xs font-bold">2026 Construction Price Guide</span>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight">
-            House Construction Cost in <span className="text-accent">Kandy 2026</span>
+            Building Construction Cost in <span className="text-accent">Kandy 2026</span>
           </h1>
           <p className="text-gray-300 max-w-3xl text-sm md:text-base leading-relaxed font-medium">
             {COST_GUIDE_DATA.intro}
@@ -64,7 +64,7 @@ export default function CostGuide() {
               {/* Cost Ranges per Sq Ft */}
               <div className="space-y-6">
                 <h2 className="text-3xl font-extrabold text-primary tracking-tight">
-                  Estimated House Construction Cost per Square Foot in Kandy (2026)
+                  Estimated Building Construction Cost per Square Foot in Kandy (2026)
                 </h2>
                 <p className="text-neutral-muted text-sm leading-relaxed">
                   The table below outlines approximate construction cost rates per square foot in Kandy based on quality levels and finishing choices.

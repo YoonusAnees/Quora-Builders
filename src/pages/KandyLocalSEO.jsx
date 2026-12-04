@@ -12,7 +12,7 @@ export default function KandyLocalSEO() {
 
   const kandyFaqs = [
     {
-      q: "What makes house construction in Kandy different from flat coastal regions?",
+      q: "What makes building construction in Kandy different from flat coastal regions?",
       a: "Kandy's hilly topography, varying soil strata (rock vs clay), and high monsoon rainfall require specialized geotechnical soil testing, stepped foundation footings, and reinforced concrete retaining walls to ensure structural stability."
     },
     {
@@ -20,12 +20,12 @@ export default function KandyLocalSEO() {
       a: "Yes. Our team prepares all architectural drawings, structural engineering stability certificates, and land survey documents required for local authority and NBRO approvals in Kandy."
     },
     {
-      q: "How does Quora Builders determine house construction costs in Kandy?",
+      q: "How does Quora Builders determine building construction costs in Kandy?",
       a: "We provide an itemized Bill of Quantities (BOQ) covering site preparation, foundation engineering, superstructure, roofing, utility wiring, tiling, and painting with transparent price guarantees."
     },
     {
-      q: "Can Quora Builders construct a house on a steep hillside plot in Kandy?",
-      a: "Yes, slope-engineered house construction is our core specialization. We design stepped foundations, earth retaining walls, and subsoil drainage channels to convert challenging hill plots into luxury homes."
+      q: "Can Quora Builders construct a building on a steep hillside plot in Kandy?",
+      a: "Yes, slope-engineered building construction is our core specialization. We design stepped foundations, earth retaining walls, and subsoil drainage channels to convert challenging hill plots into durable residential and commercial buildings."
     }
   ];
 
@@ -33,8 +33,8 @@ export default function KandyLocalSEO() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "House Construction in Kandy, Sri Lanka | Quora Builders",
-      "description": "Premier house construction company in Kandy, Sri Lanka. Specialized in custom luxury homes, sloped land structural engineering, architectural design, and turnkey building.",
+      "name": "Building Construction in Kandy, Sri Lanka | Quora Builders",
+      "description": "Premier building construction company in Kandy, Sri Lanka. Specialized in custom residential and commercial buildings, sloped land structural engineering, architectural design, and turnkey construction.",
       "url": `${COMPANY.url}/house-construction-kandy`
     },
     {
@@ -54,8 +54,8 @@ export default function KandyLocalSEO() {
   return (
     <PageWrapper>
       <SEO
-        title="House Construction in Kandy, Sri Lanka | Best House Builders"
-        description="Quora Builders is a leading house construction company in Kandy, Sri Lanka. Specialized in architectural design, hillside foundation engineering, and luxury family home builds."
+        title="Building Construction in Kandy, Sri Lanka | Residential & Commercial Builders"
+        description="Quora Builders is a leading building construction company in Kandy, Sri Lanka. Specialized in architectural design, hillside foundation engineering, and turnkey residential and commercial builds."
         canonical="/house-construction-kandy"
         schema={pageSchema}
       />
@@ -63,7 +63,7 @@ export default function KandyLocalSEO() {
       {/* Sub-Hero Section */}
       <section className="relative bg-primary text-white py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none"
-             style={{ backgroundImage: `url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200')` }} />
+          style={{ backgroundImage: `url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200')` }} />
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-transparent" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
@@ -72,10 +72,10 @@ export default function KandyLocalSEO() {
             <span className="text-accent uppercase tracking-widest text-xs font-bold">Kandy Hill Country Specialists</span>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            House Construction in <span className="text-accent">Kandy, Sri Lanka</span>
+            Building Construction in <span className="text-accent">Kandy, Sri Lanka</span>
           </h1>
           <p className="text-gray-300 max-w-3xl text-sm md:text-base leading-relaxed font-medium">
-            Quora Builders is a premier house construction and structural engineering firm in Kandy. We design and build custom residential homes tailored to Kandy’s unique terrain, climate, and local authority requirements.
+            Quora Builders is a premier building construction and structural engineering firm in Kandy. We design and construct custom residential and commercial buildings tailored to Kandy’s unique terrain, climate, and local authority requirements.
           </p>
           <div className="pt-4 flex flex-wrap gap-4">
             <Link
@@ -98,17 +98,17 @@ export default function KandyLocalSEO() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             <div className="lg:col-span-6 space-y-6">
               <span className="text-accent font-extrabold tracking-widest text-xs uppercase block">
-                TRUSTED HOUSE BUILDERS IN KANDY
+                TRUSTED BUILDING CONTRACTORS IN KANDY
               </span>
               <h2 className="text-3xl md:text-4xl font-black text-primary tracking-tight">
-                Engineering Homes Built for Kandy’s Landscape
+                Engineering Buildings Designed for Kandy’s Landscape
               </h2>
               <div className="h-1 bg-accent w-20 rounded-full" />
               <p className="text-neutral-muted text-base leading-relaxed">
-                Building a house in Kandy requires more than standard brick-and-mortar techniques. Kandy’s hill country geology demands thorough soil core analysis, reinforced concrete retaining structures, and precision rainwater drainage management.
+                Constructing a building in Kandy requires more than standard brick-and-mortar techniques. Kandy’s hill country geology demands thorough soil core analysis, reinforced concrete retaining structures, and precision rainwater drainage management.
               </p>
               <p className="text-neutral-muted text-base leading-relaxed">
                 At Quora Builders, our chartered engineers and architects combine modern building technologies with deep local knowledge of Kandy’s micro-climates, municipal council bylaws, and material supply chains.
@@ -135,12 +135,12 @@ export default function KandyLocalSEO() {
               <div className="relative rounded-xl overflow-hidden shadow-2xl border-4 border-white">
                 <img
                   src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200"
-                  alt="House Construction site in Kandy by Quora Builders"
+                  alt="Building Construction site in Kandy by Quora Builders"
                   className="w-full h-[480px] object-cover"
                 />
                 <div className="absolute bottom-6 right-6 bg-primary text-white p-6 rounded-lg shadow-xl max-w-[220px]">
                   <div className="text-accent text-3xl font-black">25+</div>
-                  <div className="text-xs font-bold uppercase tracking-wider mt-1">Real Homes Delivered in Kandy</div>
+                  <div className="text-xs font-bold uppercase tracking-wider mt-1">Buildings Delivered in Kandy</div>
                 </div>
               </div>
             </div>
@@ -154,7 +154,7 @@ export default function KandyLocalSEO() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle
             subtitle="KANDY CONSTRUCTION STANDARDS"
-            title="Key Engineering Considerations for Kandy Homes"
+            title="Key Engineering Considerations for Kandy Buildings"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -196,7 +196,7 @@ export default function KandyLocalSEO() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle
             subtitle="SERVICE AREAS IN KANDY"
-            title="House Construction Across Kandy Suburbs"
+            title="Building Construction Across Kandy Suburbs"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -225,7 +225,7 @@ export default function KandyLocalSEO() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle
             subtitle="KANDY PORTFOLIO"
-            title="Real Completed Houses in Kandy"
+            title="Completed Building Projects in Kandy"
           />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {kandyProjects.map((proj, idx) => (

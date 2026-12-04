@@ -156,7 +156,7 @@ export default function About() {
       speaker: "Quora Executive Management",
       metricValue: "25+",
       metricLabel: "Completed Landmarks",
-      story: "Today, Quora Builders stands as a leading house construction and structural engineering firm in Kandy, Sri Lanka. Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service. Our goal is to create spaces that combine functionality, durability and modern design while building long-lasting relationships with our clients.",
+      story: "Today, Quora Builders stands as a leading building construction and structural engineering firm in Kandy, Sri Lanka. Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service. Our goal is to create spaces that combine functionality, durability and modern design while building long-lasting relationships with our clients.",
       highlights: [
         "Over 25 completed luxury and family residences across Kandy.",
         "Maintained 100% on-time handover record.",
@@ -346,7 +346,7 @@ export default function About() {
     <PageWrapper>
       <SEO
         title="About Quora Builders | Civil & Structural Engineering in Kandy"
-        description="Learn about Quora Builders' history, structural engineering standards, and commitment to custom house construction across Kandy, Sri Lanka."
+        description="Learn about Quora Builders' history, structural engineering standards, and commitment to custom building construction across Kandy, Sri Lanka."
         canonical="/about"
       />
       {/* ----------------------------------------------------

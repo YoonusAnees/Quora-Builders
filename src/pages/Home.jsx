@@ -49,16 +49,16 @@ export default function Home() {
   return (
     <PageWrapper>
       <SEO
-        title="Designing, Engineering & Building Construction  in Kandy,Sri Lanka"
-        description="Quora Builders is a premier house construction and civil engineering firm in Kandy, Sri Lanka. Specialized in custom luxury homes, sloped land foundation engineering, and turnkey building."
+        title="Designing, Engineering & Building Construction in Kandy, Sri Lanka"
+        description="Quora Builders is a premier building construction and civil engineering firm in Kandy, Sri Lanka. Specialized in custom luxury homes, commercial buildings, sloped land foundation engineering, and turnkey construction."
         canonical="/"
         schema={[HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA]}
       />
 
       {/* Hero Section */}
       <HeroSection
-        title="Designing, Engineering & Building Construction  in Kandy,Sri Lanka"
-        subtitle="Quora Builders delivers custom luxury homes, hillside structural foundation engineering, and turnkey house construction across Kandy, Sri Lanka."
+        title="Designing, Engineering & Building Construction in Kandy, Sri Lanka"
+        subtitle="Quora Builders delivers custom luxury homes, hillside structural foundation engineering, and turnkey building construction across Kandy, Sri Lanka."
         imageUrl={heroImg}
       />
 
@@ -101,7 +101,7 @@ export default function Home() {
               <div className="relative rounded-lg overflow-hidden shadow-2xl border-4 border-white">
                 <img
                   src={aboutImg}
-                  alt="House construction site in Kandy by Quora Builders"
+                  alt="Building construction site in Kandy by Quora Builders"
                   className="w-full h-[450px] object-cover"
                   loading="lazy"
                   decoding="async"
@@ -129,10 +129,10 @@ export default function Home() {
                 Crafting Exceptional Homes in Kandy with Engineering Integrity
               </h2>
               <p className="text-neutral-muted text-base leading-relaxed">
-                Quora Builders is a premier house construction and civil engineering contractor headquartered in Akurana, Kandy. We specialize in building modern single-storey, two-storey, and hillside luxury family residences.
+                Quora Builders is a premier building construction and civil engineering contractor headquartered in Akurana, Kandy. We specialize in building modern single-storey, two-storey, commercial, and hillside luxury developments.
               </p>
               <p className="text-neutral-muted text-base leading-relaxed">
-                From initial topographical soil surveys and 3D architectural blueprints to municipal council approvals, foundation earthworks, and fine interior joinery, we manage your home construction journey with total transparency.
+                From initial topographical soil surveys and 3D architectural blueprints to municipal council approvals, foundation earthworks, and fine interior joinery, we manage your building construction journey with total transparency.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -156,7 +156,7 @@ export default function Home() {
                   to="/house-construction-kandy"
                   className="inline-flex items-center bg-accent hover:bg-accent-hover text-primary font-bold py-3 px-6 rounded transition-colors duration-300 shadow-md text-sm"
                 >
-                  <span>Kandy House Construction Guide</span>
+                  <span>Kandy Building Construction Guide</span>
                 </Link>
               </div>
             </motion.div>
@@ -170,7 +170,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle
             subtitle="OUR CORE CAPABILITIES"
-            title="House Construction & Engineering Services in Kandy"
+            title="Building Construction & Engineering Services in Kandy"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -282,7 +282,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle
             subtitle="LOCALLY RELEVANT COVERAGE"
-            title="House Construction Across Kandy Suburbs"
+            title="Building Construction Across Kandy Suburbs"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -297,7 +297,7 @@ export default function Home() {
                   to={`/locations/${loc.slug}`}
                   className="inline-flex items-center text-primary font-bold text-xs hover:text-accent group pt-1"
                 >
-                  <span>House Construction in {loc.name}</span>
+                  <span>Building Construction in {loc.name}</span>
                   <ArrowRight className="h-3.5 w-3.5 ml-1 transform group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -383,7 +383,7 @@ export default function Home() {
             Ready to Build Your Home in Kandy?
           </h2>
           <p className="text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            Whether you need a topographical soil assessment, architectural 3D plans, or complete turnkey house construction, Quora Builders is here to bring your vision to life.
+            Whether you need a topographical soil assessment, architectural 3D plans, or complete turnkey building construction, Quora Builders is here to bring your vision to life.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
             <Link

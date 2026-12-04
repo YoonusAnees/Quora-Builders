@@ -20,7 +20,7 @@ export default function NotFound() {
             Page Not Found
           </h1>
           <p className="text-gray-300 text-sm md:text-base max-w-md mx-auto leading-relaxed font-medium">
-            The page you are looking for does not exist or may have moved. Explore our primary house construction pages below.
+            The page you are looking for does not exist or may have moved. Explore our primary building construction pages below.
           </p>
 
           <div className="pt-4 flex flex-wrap justify-center gap-3">
@@ -36,7 +36,7 @@ export default function NotFound() {
               className="inline-flex items-center gap-2 border border-white/30 hover:border-white text-white font-bold px-6 py-3 rounded transition-all text-sm"
             >
               <Building2 className="h-4 w-4 text-accent" />
-              <span>House Construction Kandy</span>
+              <span>Building Construction Kandy</span>
             </Link>
             <Link
               to="/services"
