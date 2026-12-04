@@ -71,7 +71,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Quora Builders is a premier house construction and structural engineering firm in Kandy, Sri Lanka. Dedicated to high-quality craftsmanship, hillside foundation stability, and transparent client relationships.
+              Quora Builders is a premier building construction and structural engineering firm in Kandy, Sri Lanka. Dedicated to high-quality craftsmanship, hillside foundation stability, and transparent client relationships.
             </p>
 
             {/* Socials */}
@@ -103,7 +103,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-gray-400">
               {[
                 { name: 'Home', path: '/' },
-                { name: 'House Construction Kandy', path: '/house-construction-kandy' },
+                { name: 'Building Construction Kandy', path: '/house-construction-kandy' },
                 { name: 'Construction Cost Guide 2026', path: '/house-construction-cost-kandy' },
                 { name: 'Services', path: '/services' },
                 { name: 'Project Portfolio', path: '/projects' },
@@ -147,7 +147,7 @@ export default function Footer() {
               Building Insights
             </h4>
             <p className="text-gray-400 text-sm mb-4">
-              Subscribe to receive technical guides and price updates for house construction in Kandy.
+              Subscribe to receive technical guides and price updates for building construction in Kandy.
             </p>
             <form onSubmit={handleSubscribe} className="space-y-2">
               <div className="relative">
@@ -171,7 +171,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-primary-light/50 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 space-y-4 md:space-y-0">
-          <div className="text-center max-sm:w-full">© {currentYear} {COMPANY.legalName}. All rights reserved. House Construction & Engineering – Kandy, Sri Lanka.</div>
+          <div className="text-center max-sm:w-full">© {currentYear} {COMPANY.legalName}. All rights reserved. Building Construction & Engineering – Kandy, Sri Lanka.</div>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link to="/house-construction-kandy" className="hover:text-white transition-colors">Kandy Builders</Link>
             <Link to="/house-construction-cost-kandy" className="hover:text-white transition-colors">Construction Cost 2026</Link>

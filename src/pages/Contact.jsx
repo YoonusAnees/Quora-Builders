@@ -81,7 +81,7 @@ export default function Contact() {
     <PageWrapper>
       <SEO
         title="Contact Quora Builders | Kandy Office & Free Consultation"
-        description="Contact Quora Builders in Akurana, Kandy. Call +94 77 302 0979 or email info@quorabuilders.com for house construction consultations, BOQ estimates, and site assessments."
+        description="Contact Quora Builders in Akurana, Kandy. Call +94 77 302 0979 or email info@quorabuilders.com for building construction consultations, BOQ estimates, and site assessments."
         canonical="/contact"
         schema={HOME_CONSTRUCTION_BUSINESS_SCHEMA}
       />
@@ -101,7 +101,7 @@ export default function Contact() {
             Contact <span className="text-accent">Us</span>
           </h1>
           <p className="text-gray-300 max-w-2xl text-sm md:text-base leading-relaxed font-medium">
-            Have questions about house construction costs, plot site assessments, or architectural plans? Reach out to our Akurana office today.
+            Have questions about building construction costs, plot site assessments, or architectural plans? Reach out to our Akurana office today.
           </p>
         </div>
       </section>
@@ -117,7 +117,7 @@ export default function Contact() {
                 <h2 className="text-3xl font-extrabold text-primary tracking-tight">Connect With Our Kandy Office</h2>
                 <div className="h-1 bg-accent w-16 mt-2 rounded" />
                 <p className="text-neutral-muted text-sm leading-relaxed mt-4">
-                  For house construction inquiries, site visits, or architectural plan consultations, contact Quora Builders using our details below or drop by our Akurana office.
+                  For building construction inquiries, site visits, or architectural plan consultations, contact Quora Builders using our details below or drop by our Akurana office.
                 </p>
               </div>
 
