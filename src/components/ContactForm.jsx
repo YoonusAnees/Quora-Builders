@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Send, CheckCircle2 } from 'lucide-react';
 import CloudinaryImageUploader from './CloudinaryImageUploader';
@@ -224,6 +225,14 @@ ${formData.message}${photoSection}`;
             </>
           )}
         </button>
+
+        <p className="text-[11px] text-neutral-muted text-center leading-relaxed">
+          By submitting this quote request, your details are used only to prepare your construction estimate in accordance with our{' '}
+          <Link to="/privacy-policy" className="text-primary font-bold underline hover:text-accent">
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </form>
     </div>
   );

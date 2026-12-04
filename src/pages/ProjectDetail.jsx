@@ -4,7 +4,8 @@ import PageWrapper from '../components/PageWrapper';
 import SEO from '../components/SEO';
 import SectionTitle from '../components/SectionTitle';
 import ProjectCard from '../components/ProjectCard';
-import { MapPin, Calendar, Layers, Clock, CheckCircle2, ArrowRight, ShieldCheck, Phone } from 'lucide-react';
+import ProjectMediaGallery from '../components/ProjectMediaGallery';
+import { MapPin, Calendar, Layers, Clock, ArrowRight, Phone } from 'lucide-react';
 
 export default function ProjectDetail() {
   const { projectSlug } = useParams();
@@ -67,14 +68,8 @@ export default function ProjectDetail() {
             
             {/* Left Main Content */}
             <div className="lg:col-span-8 space-y-8">
-              {/* Main Image */}
-              <div className="rounded-lg overflow-hidden shadow-2xl border border-gray-100">
-                <img
-                  src={project.image}
-                  alt={`Quora Builders completed project ${project.title} in ${project.location}`}
-                  className="w-full h-[450px] object-cover"
-                />
-              </div>
+              {/* Interactive Project Images & Video Gallery */}
+              <ProjectMediaGallery key={project.slug} project={project} />
 
               {/* Description */}
               <div className="space-y-4">

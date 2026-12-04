@@ -93,16 +93,16 @@ export default function About() {
   const storyChapters = [
     {
       id: "chapter-1",
-      year: "2019",
+      year: "2017",
       badge: "Chapter I: The Foundation",
       title: "Forging Engineering Rigor in Kandy",
       subtitle: "From local geotechnical surveys to structured residential contracting.",
       image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200",
       quote: "A house in Kandy begins not with brickwork, but with understanding the slope and soil beneath.",
       speaker: "Quora Lead Civil Engineer",
-      metricValue: "3",
+      metricValue: "2",
       metricLabel: "Founding Engineers",
-      story: "Quora Builders was established in Akurana, Kandy by experienced civil and structural engineers who recognized a critical need in local house construction: bridging the gap between architectural blueprints, slope foundation engineering, and site execution. We established a firm commitment to zero safety incidents and fixed BOQ transparency.",
+      story: "Quora Builders is a construction company based in Akurana, Kandy, Sri Lanka. Founded by Mohammed Shakir and Mohammed Razeel, the company was established in 2017 with a vision to deliver quality, innovative and reliable Designing, Engineering and construction solutions.",
       highlights: [
         "First geotechnical site survey completed in Akurana with 100% precision.",
         "Established specialized slope foundation engineering standards for Kandy hills.",
@@ -111,7 +111,7 @@ export default function About() {
     },
     {
       id: "chapter-2",
-      year: "2021",
+      year: "2019",
       badge: "Chapter II: Expanding Horizons",
       title: "Hillside Residence Breakthroughs",
       subtitle: "Constructing multi-storey family homes across Kandy's prime suburbs.",
@@ -120,7 +120,7 @@ export default function About() {
       speaker: "Senior Structural Project Lead",
       metricValue: "15+",
       metricLabel: "Homes Constructed",
-      story: "By 2021, Quora Builders expanded operations into Peradeniya, Katugastota, and Kundasale. Our engineering team developed specialized stepped pile footings and reinforced concrete retaining walls, enabling homeowners to build luxury villas safely on steep hillside terrain.",
+      story: "In 2019, the company expanded its services into the construction industry, taking the next step towards turning architectural concepts and designs into reality.",
       highlights: [
         "Delivered flagship 3,200 sq ft luxury villa in Akurana ahead of deadline.",
         "Maintained 100% zero-accident safety record across active project sites.",
@@ -152,11 +152,11 @@ export default function About() {
       title: "Kandy's Trusted Home Builder",
       subtitle: "25+ completed residential developments and active sites across Kandy.",
       image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200",
-      quote: "When clients walk into a Quora-built residence, they experience durability, elegance, and peace of mind.",
+      quote: "When clients walk into a Quora-built residence, they experience durability, elegance, and peace of mind.Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service. Our goal is to create spaces that combine functionality, durability and modern design while building long-lasting relationships with our clients.",
       speaker: "Quora Executive Management",
       metricValue: "25+",
       metricLabel: "Completed Landmarks",
-      story: "Today, Quora Builders stands as a leading house construction and structural engineering firm in Kandy, Sri Lanka. With active project sites in Digana, Ampitiya, Kadugannawa, and Katugastota, our team continues to build durable, beautiful homes engineered for generations.",
+      story: "Today, Quora Builders stands as a leading house construction and structural engineering firm in Kandy, Sri Lanka. Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service. Our goal is to create spaces that combine functionality, durability and modern design while building long-lasting relationships with our clients.",
       highlights: [
         "Over 25 completed luxury and family residences across Kandy.",
         "Maintained 100% on-time handover record.",
@@ -583,7 +583,7 @@ export default function About() {
                   OUR CRAFT & METHODOLOGY
                 </span>
                 <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-primary">
-                  Interactive Story: Phase {activeStage + 1} of 4
+                  How We Build: Phase {activeStage + 1} of 4
                 </h2>
               </div>
 
@@ -884,33 +884,35 @@ export default function About() {
                   {activeModalData.isProfile ? (
                     <div className="flex flex-col md:flex-row">
                       {activeModalData.image && (
-                        <div className="relative w-full h-44 sm:h-52 md:h-auto md:w-5/12 bg-[#07111f] flex items-center justify-center p-0 md:p-5 shrink-0 overflow-hidden rounded-t-2xl md:rounded-tr-none md:rounded-l-2xl">
+                        <div className="relative w-full md:w-5/12 bg-[#07111f] flex items-center justify-center shrink-0 overflow-hidden rounded-t-2xl md:rounded-tr-none md:rounded-l-2xl">
                           <img
                             src={activeModalData.image}
                             alt={activeModalData.title}
-                            className="w-full h-full object-contain md:h-auto md:max-h-[72dvh] md:rounded-xl"
+                            className="w-full h-auto block md:max-h-[75dvh] md:object-contain"
                           />
                         </div>
                       )}
 
-                      <div className="w-full md:w-7/12 p-4 sm:p-6 md:p-8 flex flex-col justify-center md:justify-between space-y-2.5 md:space-y-4">
-                        <div className="space-y-2 md:space-y-3">
+                      <div className="w-full md:w-7/12 p-5 sm:p-8 flex flex-col justify-between space-y-4">
+                        <div className="space-y-3">
                           <div>
-                            <span className="inline-block text-accent bg-primary px-2.5 py-0.5 md:py-1 rounded-full text-[9px] md:text-xs font-black uppercase tracking-wider mb-1.5 md:mb-2">
+                            <span className="inline-block text-accent bg-primary px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider mb-2">
                               {activeModalData.stat || "Team Profile"}
                             </span>
-                            <h3 className="text-lg md:text-2xl font-extrabold text-primary leading-tight">
+                            <h3 className="text-xl sm:text-2xl font-extrabold text-primary leading-tight">
                               {activeModalData.title}
                             </h3>
-                            <p className="text-[11px] md:text-sm text-accent font-bold uppercase tracking-wider mt-0.5">
+                            <p className="text-xs sm:text-sm text-accent font-bold uppercase tracking-wider mt-0.5">
                               {activeModalData.subtitle}
                             </p>
                           </div>
 
-                          <div className="whitespace-pre-line text-xs md:text-sm text-neutral-dark leading-snug md:leading-relaxed font-normal pt-2 border-t border-gray-100">
+                          <div className="whitespace-pre-line text-xs sm:text-sm text-neutral-dark leading-relaxed font-normal pt-2 border-t border-gray-100">
                             {activeModalData.content}
                           </div>
                         </div>
+
+
                       </div>
                     </div>
                   ) : (

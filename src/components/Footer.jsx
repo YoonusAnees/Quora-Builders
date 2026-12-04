@@ -108,7 +108,8 @@ export default function Footer() {
                 { name: 'Services', path: '/services' },
                 { name: 'Project Portfolio', path: '/projects' },
                 { name: 'About Quora Builders', path: '/about' },
-                { name: 'Contact Us', path: '/contact' }
+                { name: 'Contact Us', path: '/contact' },
+                { name: 'Privacy Policy', path: '/privacy-policy' }
               ].map((link) => (
                 <li key={link.path}>
                   <Link to={link.path} className="hover:text-accent hover:translate-x-1 inline-block transition-all duration-300">
@@ -171,9 +172,10 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-primary-light/50 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 space-y-4 md:space-y-0">
           <div className="text-center max-sm:w-full">© {currentYear} {COMPANY.legalName}. All rights reserved. House Construction & Engineering – Kandy, Sri Lanka.</div>
-          <div className="flex space-x-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link to="/house-construction-kandy" className="hover:text-white transition-colors">Kandy Builders</Link>
             <Link to="/house-construction-cost-kandy" className="hover:text-white transition-colors">Construction Cost 2026</Link>
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
         </div>
