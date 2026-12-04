@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import WillemLoader from './components/WillemLoader';
 import ConstructionPageTransition from './components/ConstructionPageTransition';
+import RouteErrorBoundary from './components/RouteErrorBoundary';
 
 import Home from './pages/Home';
 const About = lazy(() => import('./pages/About'));
@@ -17,29 +18,33 @@ const KandyLocalSEO = lazy(() => import('./pages/KandyLocalSEO'));
 const LocationDetail = lazy(() => import('./pages/LocationDetail'));
 const CostGuide = lazy(() => import('./pages/CostGuide'));
 const GuideDetail = lazy(() => import('./pages/GuideDetail'));
+const LegalNotice = lazy(() => import('./pages/LegalNotice'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <Suspense fallback={<div className="min-h-screen bg-neutral-950" />}>
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/projects/:projectSlug" element={<ProjectDetail />} />
-        <Route path="/house-construction-kandy" element={<KandyLocalSEO />} />
-        <Route path="/locations/:locationSlug" element={<LocationDetail />} />
-        <Route path="/house-construction-cost-kandy" element={<CostGuide />} />
-        <Route path="/costs" element={<CostGuide />} />
-        <Route path="/guides/:guideSlug" element={<GuideDetail />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Suspense>
+    <RouteErrorBoundary key={location.pathname}>
+      <Suspense fallback={<div className="min-h-screen bg-neutral-950" />}>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/:serviceSlug" element={<ServiceDetail />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:projectSlug" element={<ProjectDetail />} />
+          <Route path="/house-construction-kandy" element={<KandyLocalSEO />} />
+          <Route path="/locations/:locationSlug" element={<LocationDetail />} />
+          <Route path="/house-construction-cost-kandy" element={<CostGuide />} />
+          <Route path="/costs" element={<CostGuide />} />
+          <Route path="/guides/:guideSlug" element={<GuideDetail />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy-policy" element={<LegalNotice />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </RouteErrorBoundary>
   );
 }
 

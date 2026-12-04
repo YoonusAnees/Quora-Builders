@@ -74,17 +74,32 @@ export default function Projects() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => (
-                <ProjectCard
-                  key={project.slug}
-                  image={project.image}
-                  title={project.title}
-                  location={project.location}
-                  category={project.category}
-                  description={project.description}
-                  slug={project.slug}
-                />
-              ))}
+              {filteredProjects.map((project) => {
+                const galleryItems = [
+                  ...(Array.isArray(project.gallery) ? project.gallery : []),
+                  ...(Array.isArray(project.images) ? project.images : []),
+                  ...(Array.isArray(project.videos) ? project.videos : []),
+                ];
+                const hasVideo = galleryItems.some(
+                  (item) =>
+                    item?.type === 'video' ||
+                    (typeof item === 'string' && /\.(mp4|webm|mov)|youtube|youtu\.be|vimeo/i.test(item))
+                ) || (Array.isArray(project.videos) && project.videos.length > 0);
+
+                return (
+                  <ProjectCard
+                    key={project.slug}
+                    image={project.image}
+                    title={project.title}
+                    location={project.location}
+                    category={project.category}
+                    description={project.description}
+                    slug={project.slug}
+                    mediaCount={galleryItems.length || 1}
+                    hasVideo={hasVideo}
+                  />
+                );
+              })}
             </AnimatePresence>
           </motion.div>
         </div>

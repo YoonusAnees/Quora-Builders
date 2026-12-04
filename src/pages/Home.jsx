@@ -49,7 +49,7 @@ export default function Home() {
   return (
     <PageWrapper>
       <SEO
-        title="House Construction & Engineering in Kandy, Sri Lanka"
+        title="Designing, Engineering & Building Construction  in Kandy,Sri Lanka"
         description="Quora Builders is a premier house construction and civil engineering firm in Kandy, Sri Lanka. Specialized in custom luxury homes, sloped land foundation engineering, and turnkey building."
         canonical="/"
         schema={[HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA]}
@@ -57,7 +57,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <HeroSection
-        title="House Construction & Engineering in Kandy"
+        title="Designing, Engineering & Building Construction  in Kandy,Sri Lanka"
         subtitle="Quora Builders delivers custom luxury homes, hillside structural foundation engineering, and turnkey house construction across Kandy, Sri Lanka."
         imageUrl={heroImg}
       />

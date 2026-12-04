@@ -28,6 +28,8 @@ import {
 } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle';
 import PageWrapper from '../components/PageWrapper';
+import TeamOrgNetwork from '../components/TeamOrgNetwork';
+import founder from "../assets/founder.jpg"
 
 import SEO from '../components/SEO';
 import { COMPANY } from '../config/company';
@@ -91,16 +93,16 @@ export default function About() {
   const storyChapters = [
     {
       id: "chapter-1",
-      year: "2019",
+      year: "2017",
       badge: "Chapter I: The Foundation",
       title: "Forging Engineering Rigor in Kandy",
       subtitle: "From local geotechnical surveys to structured residential contracting.",
       image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200",
       quote: "A house in Kandy begins not with brickwork, but with understanding the slope and soil beneath.",
       speaker: "Quora Lead Civil Engineer",
-      metricValue: "3",
+      metricValue: "2",
       metricLabel: "Founding Engineers",
-      story: "Quora Builders was established in Akurana, Kandy by experienced civil and structural engineers who recognized a critical need in local house construction: bridging the gap between architectural blueprints, slope foundation engineering, and site execution. We established a firm commitment to zero safety incidents and fixed BOQ transparency.",
+      story: "Quora Builders is a construction company based in Akurana, Kandy, Sri Lanka. Founded by Mohammed Shakir and Mohammed Razeel, the company was established in 2017 with a vision to deliver quality, innovative and reliable Designing, Engineering and construction solutions.",
       highlights: [
         "First geotechnical site survey completed in Akurana with 100% precision.",
         "Established specialized slope foundation engineering standards for Kandy hills.",
@@ -109,7 +111,7 @@ export default function About() {
     },
     {
       id: "chapter-2",
-      year: "2021",
+      year: "2019",
       badge: "Chapter II: Expanding Horizons",
       title: "Hillside Residence Breakthroughs",
       subtitle: "Constructing multi-storey family homes across Kandy's prime suburbs.",
@@ -118,7 +120,7 @@ export default function About() {
       speaker: "Senior Structural Project Lead",
       metricValue: "15+",
       metricLabel: "Homes Constructed",
-      story: "By 2021, Quora Builders expanded operations into Peradeniya, Katugastota, and Kundasale. Our engineering team developed specialized stepped pile footings and reinforced concrete retaining walls, enabling homeowners to build luxury villas safely on steep hillside terrain.",
+      story: "In 2019, the company expanded its services into the construction industry, taking the next step towards turning architectural concepts and designs into reality.",
       highlights: [
         "Delivered flagship 3,200 sq ft luxury villa in Akurana ahead of deadline.",
         "Maintained 100% zero-accident safety record across active project sites.",
@@ -150,11 +152,11 @@ export default function About() {
       title: "Kandy's Trusted Home Builder",
       subtitle: "25+ completed residential developments and active sites across Kandy.",
       image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200",
-      quote: "When clients walk into a Quora-built residence, they experience durability, elegance, and peace of mind.",
+      quote: "When clients walk into a Quora-built residence, they experience durability, elegance, and peace of mind.Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service. Our goal is to create spaces that combine functionality, durability and modern design while building long-lasting relationships with our clients.",
       speaker: "Quora Executive Management",
       metricValue: "25+",
       metricLabel: "Completed Landmarks",
-      story: "Today, Quora Builders stands as a leading house construction and structural engineering firm in Kandy, Sri Lanka. With active project sites in Digana, Ampitiya, Kadugannawa, and Katugastota, our team continues to build durable, beautiful homes engineered for generations.",
+      story: "Today, Quora Builders stands as a leading house construction and structural engineering firm in Kandy, Sri Lanka. Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service. Our goal is to create spaces that combine functionality, durability and modern design while building long-lasting relationships with our clients.",
       highlights: [
         "Over 25 completed luxury and family residences across Kandy.",
         "Maintained 100% on-time handover record.",
@@ -267,6 +269,76 @@ export default function About() {
     }
   ];
 
+  // Individual Team Profiles — replace image URLs and names with real team photos (e.g., Cloudinary URLs) when ready
+  const meetOurTeam = [
+    {
+      name: "Founder & Managing Director",
+      role: "Founder",
+      badge: "Leadership",
+      experience: "10+ Years Experience",
+      image: founder,
+      description:
+        "Leads Quora Builders' vision, strategic growth, and client trust across Kandy. Oversees major turnkey home builds, fixed-BOQ commitments, and CIDA regulatory compliance from blueprint to key handover.",
+      responsibilities:
+        "Company vision & client relations • Final BOQ & contract approval • CIDA & municipal compliance oversight"
+    },
+    {
+      name: "Quality Assurance Lead",
+      role: "QA / QC Engineer",
+      badge: "Quality Assurance",
+      experience: "ISO 9001 & CIDA Standards",
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600",
+      description:
+        "Enforces strict quality control across every structural and finishing stage. Conducts concrete slump & cube testing, steel reinforcement audits, waterproofing checks, and final punch-list verification.",
+      responsibilities:
+        "Concrete & rebar material testing • Waterproofing & curing audits • Pre-handover defect inspections"
+    },
+    {
+      name: "Senior Project Manager",
+      role: "Project Manager",
+      badge: "Operations",
+      experience: "Turnkey Delivery Specialist",
+      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600",
+      description:
+        "Coordinates multi-site build schedules, procurement logistics, specialist trades, and budget milestones so every residential project stays strictly on timeline and on cost.",
+      responsibilities:
+        "Master schedule & milestone tracking • Material procurement & logistics • Weekly client progress briefings"
+    },
+    {
+      name: "Hillside & Structural Engineer",
+      role: "Senior Site Engineer",
+      badge: "Site Engineering",
+      experience: "Sloped Land Specialist",
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600",
+      description:
+        "Directs on-site structural execution across Kandy's hillside terrain, translating geotechnical soil findings into rock-solid stepped foundations, retaining walls, and reinforced concrete frames.",
+      responsibilities:
+        "Geotechnical & foundation layout • Retaining wall reinforcement checks • Structural concrete pour supervision"
+    },
+    {
+      name: "Civil & Finishing Engineer",
+      role: "Site Engineer",
+      badge: "Site Engineering",
+      experience: "Superstructure & MEP",
+      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600",
+      description:
+        "Manages day-to-day site supervision including brickwork plumb alignment, concealed electrical & plumbing rough-ins, plaster leveling, and high-precision porcelain & teak finishing works.",
+      responsibilities:
+        "Daily site crew coordination • MEP rough-in & masonry checks • Tiling, joinery & finishing supervision"
+    },
+    {
+      name: "Architectural & 3D BIM Lead",
+      role: "Architectural Designer",
+      badge: "Design & BIM",
+      experience: "Council & 3D Modeling",
+      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600",
+      description:
+        "Creates custom tropical-modern residential layouts, realistic 3D walkthroughs, and complete municipal/Pradeshiya Sabha approval drawings tailored to Kandy's climate and natural light.",
+      responsibilities:
+        "Custom 2D plans & 3D renders • KMC & Pradeshiya Sabha drawings • Natural ventilation & solar optimization"
+    }
+  ];
+
   const currChapter = storyChapters[activeChapter];
   const currStage = blueprintStages[activeStage];
 
@@ -282,7 +354,7 @@ export default function About() {
       ---------------------------------------------------- */}
       <section className="relative bg-primary text-white py-16 sm:py-24 overflow-hidden border-b border-primary-light/30">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none select-none"
+          className="absolute inset-0 bg-cover bg-center opacity-90 pointer-events-none select-none"
           style={{ backgroundImage: `url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400')` }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary/80" />
@@ -511,7 +583,7 @@ export default function About() {
                   OUR CRAFT & METHODOLOGY
                 </span>
                 <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-primary">
-                  Interactive Story: Phase {activeStage + 1} of 4
+                  How We Build: Phase {activeStage + 1} of 4
                 </h2>
               </div>
 
@@ -742,7 +814,8 @@ export default function About() {
                       subtitle: member.role,
                       image: member.image,
                       content: `${member.bio}\n\nLeadership Philosophy:\n"${member.philosophy}"`,
-                      stat: "Senior Executive Leader"
+                      stat: "Senior Executive Leader",
+                      isProfile: true
                     })}
                     className="w-full py-2.5 bg-neutral-light hover:bg-primary hover:text-white text-primary border border-gray-200 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center space-x-2"
                   >
@@ -757,7 +830,24 @@ export default function About() {
       </section>
 
       {/* ----------------------------------------------------
-          6. INTERACTIVE STORY DETAIL MODAL OVERLAY (MOBILE RESPONSIVE)
+          6. MEET OUR TEAM SECTION (THREE.JS INTERACTIVE FOUNDER HUB)
+      ---------------------------------------------------- */}
+      <TeamOrgNetwork
+        team={meetOurTeam}
+        onOpenProfile={(person) =>
+          setActiveModalData({
+            title: person.name,
+            subtitle: person.role,
+            image: person.image,
+            content: `${person.description}\n\nCore Responsibilities:\n${person.responsibilities}`,
+            stat: `${person.badge} • ${person.experience}`,
+            isProfile: true
+          })
+        }
+      />
+
+      {/* ----------------------------------------------------
+          7. INTERACTIVE STORY DETAIL MODAL OVERLAY (MOBILE RESPONSIVE)
       ---------------------------------------------------- */}
       {typeof document !== 'undefined' &&
         createPortal(
@@ -767,7 +857,7 @@ export default function About() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 h-dvh w-screen z-[120] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+                className="fixed inset-0 h-dvh w-screen z-[120] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
                 onClick={() => setActiveModalData(null)}
                 role="dialog"
                 aria-modal="true"
@@ -779,50 +869,89 @@ export default function About() {
                   exit={{ scale: 0.94, y: 16 }}
                   transition={{ duration: 0.2 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gray-200 relative max-h-[88dvh] sm:max-h-[90dvh] flex flex-col my-auto"
+                  className={`bg-white rounded-2xl w-full shadow-2xl border border-gray-200 relative max-h-[92dvh] overflow-y-auto overflow-x-hidden my-auto ${activeModalData.isProfile ? 'max-w-3xl' : 'max-w-2xl'
+                    }`}
                 >
                   <button
                     type="button"
                     onClick={() => setActiveModalData(null)}
                     aria-label="Close modal"
-                    className="absolute top-3 right-3 z-10 bg-primary/85 text-white hover:bg-accent hover:text-primary p-2 rounded-full transition-colors cursor-pointer"
+                    className="absolute top-3 right-3 z-30 bg-black/65 backdrop-blur-sm border border-white/25 text-white hover:bg-accent hover:text-primary p-2 rounded-full transition-colors cursor-pointer shadow-lg"
                   >
                     <X className="w-4 h-4 sm:w-5 sm:h-5" />
                   </button>
 
-                  {activeModalData.image && (
-                    <div className="h-44 sm:h-56 relative shrink-0">
-                      <img
-                        src={activeModalData.image}
-                        alt={activeModalData.title}
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
-                      <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-6 sm:right-6 text-white">
-                        <span className="text-accent text-[10px] sm:text-xs font-black uppercase tracking-wider block">
-                          {activeModalData.stat || "Story Detail"}
-                        </span>
-                        <h3 className="text-lg sm:text-2xl font-extrabold">{activeModalData.title}</h3>
-                        <p className="text-[11px] sm:text-xs text-gray-300 font-medium">{activeModalData.subtitle}</p>
+                  {activeModalData.isProfile ? (
+                    <div className="flex flex-col md:flex-row">
+                      {activeModalData.image && (
+                        <div className="relative w-full md:w-5/12 bg-[#07111f] flex items-center justify-center shrink-0 overflow-hidden rounded-t-2xl md:rounded-tr-none md:rounded-l-2xl">
+                          <img
+                            src={activeModalData.image}
+                            alt={activeModalData.title}
+                            className="w-full h-auto block md:max-h-[75dvh] md:object-contain"
+                          />
+                        </div>
+                      )}
+
+                      <div className="w-full md:w-7/12 p-5 sm:p-8 flex flex-col justify-between space-y-4">
+                        <div className="space-y-3">
+                          <div>
+                            <span className="inline-block text-accent bg-primary px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider mb-2">
+                              {activeModalData.stat || "Team Profile"}
+                            </span>
+                            <h3 className="text-xl sm:text-2xl font-extrabold text-primary leading-tight">
+                              {activeModalData.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-accent font-bold uppercase tracking-wider mt-0.5">
+                              {activeModalData.subtitle}
+                            </p>
+                          </div>
+
+                          <div className="whitespace-pre-line text-xs sm:text-sm text-neutral-dark leading-relaxed font-normal pt-2 border-t border-gray-100">
+                            {activeModalData.content}
+                          </div>
+                        </div>
+
+
                       </div>
                     </div>
+                  ) : (
+                    <>
+                      {activeModalData.image && (
+                        <div className="h-44 sm:h-56 relative shrink-0">
+                          <img
+                            src={activeModalData.image}
+                            alt={activeModalData.title}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                          <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-6 sm:right-6 text-white">
+                            <span className="text-accent text-[10px] sm:text-xs font-black uppercase tracking-wider block">
+                              {activeModalData.stat || "Story Detail"}
+                            </span>
+                            <h3 className="text-lg sm:text-2xl font-extrabold">{activeModalData.title}</h3>
+                            <p className="text-[11px] sm:text-xs text-gray-300 font-medium">{activeModalData.subtitle}</p>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="p-4 sm:p-8 space-y-3 sm:space-y-4">
+                        <div className="whitespace-pre-line text-xs sm:text-sm text-neutral-dark leading-relaxed font-normal">
+                          {activeModalData.content}
+                        </div>
+
+                        <div className="pt-3 border-t border-gray-200 flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => setActiveModalData(null)}
+                            className="bg-primary hover:bg-primary-light text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                          >
+                            Close Briefing
+                          </button>
+                        </div>
+                      </div>
+                    </>
                   )}
-
-                  <div className="p-4 sm:p-8 space-y-3 sm:space-y-4 overflow-y-auto">
-                    <div className="whitespace-pre-line text-xs sm:text-sm text-neutral-dark leading-relaxed font-normal">
-                      {activeModalData.content}
-                    </div>
-
-                    <div className="pt-3 border-t border-gray-200 flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => setActiveModalData(null)}
-                        className="bg-primary hover:bg-primary-light text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer"
-                      >
-                        Close Briefing
-                      </button>
-                    </div>
-                  </div>
                 </motion.div>
               </motion.div>
             )}

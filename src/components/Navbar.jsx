@@ -69,21 +69,20 @@ export default function Navbar() {
               </div>
 
               <div>
-                <h1 className="text-2xl font-black text-[#07111f] tracking-widest">
+                <h1 className="text-2xl font-black text-[#31499E] tracking-widest">
                   QUORA
-                  <span className="text-yellow-600"> BUILDERS</span>
+                  <span className="text-[#F07929]"> BUILDERS</span>
                 </h1>
-                <p className="text-sm font-bold text-gray-500">
-                  Construction
+                <p className="text-sm font-bold text-[#31499E]">
+                  Designing & Construction
                 </p>
               </div>
             </Link>
 
             <div className="flex items-center gap-4">
               {/* Ruler Menu */}
-              <div className="relative flex items-center bg-yellow-500 rounded-md shadow-2xl border border-neutral-950/20 overflow-hidden">
-                <div className="h-20 w-20 bg-gradient-to-r from-gray-900 to-gray-600 flex items-center justify-center">
-                  {/* <Hammer className="h-8 w-8 text-yellow-400" /> */}
+              <div className="relative flex items-center bg-[#F07929] rounded-md shadow-2xl border border-neutral-950/20 overflow-hidden">
+                <div className="h-20 w-20 bg-white flex items-center justify-center">
                   <img src={logo} alt="Logo" className="h-full w-full" width="80" height="80" />
                 </div>
 
@@ -124,7 +123,7 @@ export default function Navbar() {
                               className={`h-[2px] rounded-full transition-all duration-200 ${isActive
                                 ? "w-8 bg-yellow-400"
                                 : "w-0 bg-neutral-950 group-hover:w-8"
-                              }`}
+                                }`}
                             />
                           </>
                         )}
