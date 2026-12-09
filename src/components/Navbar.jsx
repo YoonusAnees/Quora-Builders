@@ -159,12 +159,13 @@ export default function Navbar() {
               </div>
 
               <div className="min-w-0">
-                <h1 className="text-white font-black tracking-widest text-base sm:text-xl leading-none">
+                <h1 className="text-[#31499E] font-black tracking-widest text-base sm:text-xl leading-none">
                   QUORA
-                  <span className="text-yellow-400">BUILDERS</span>
+                  <span className="text-[#F07929]">BUILDERS</span>
                 </h1>
-                <p className="text-[9px] sm:text-[10px] tracking-[0.25em] text-gray-400 mt-1">
-                  CONSTRUCTION
+                <p className="text-[9px] sm:text-[10px] tracking-[0.25em] text-[#1843e0] mt-1">
+                  Designing & Construction
+
                 </p>
               </div>
             </Link>
