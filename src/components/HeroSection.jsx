@@ -258,9 +258,8 @@ export default function HeroSection({
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-0 pb-20 sm:px-6 md:pt-8 lg:px-8">
           <motion.div
             style={{ opacity: contentOpacity, y: contentY }}
-            className={`max-w-4xl ${
-              isContentInteractive ? "pointer-events-auto" : "pointer-events-none"
-            }`}
+            className={`max-w-4xl ${isContentInteractive ? "pointer-events-auto" : "pointer-events-none"
+              }`}
           >
             <div className="mb-4 flex items-center gap-3 sm:mb-6">
               <span className="h-1 w-10 rounded-full bg-accent sm:w-12" />
@@ -304,14 +303,13 @@ export default function HeroSection({
         </div>
 
         {/* Bottom fade */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-40 sm:h-32 md:h-28 bg-gradient-to-t from-neutral-light to-transparent" />
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-22 sm:h-30 md:h-18 bg-gradient-to-t from-neutral-light to-transparent" />
 
         {/* Scroll indicator: hidden while video plays, fades in after completion and glides down */}
         <motion.div
           style={{ y: scrollIndicatorY, opacity: contentOpacity }}
-          className={`absolute bottom-[13%] md:bottom-24 left-1/2 z-20 -translate-x-1/2 ${
-            isContentInteractive ? "pointer-events-auto" : "pointer-events-none"
-          }`}
+          className={`absolute bottom-[15%] md:bottom-26 left-1/2 z-20 -translate-x-1/2 ${isContentInteractive ? "pointer-events-auto" : "pointer-events-none"
+            }`}
         >
           <motion.button
             type="button"
