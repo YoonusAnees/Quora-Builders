@@ -60,7 +60,7 @@ export default function HeroSection({
   // Content & readability overlay reveal ONLY after video finishes (scroll >= 78%), gliding downward with scroll
   const overlayOpacity = useTransform(smoothProgress, [0, 0.78, 0.88], [0, 0, 1]);
   const contentOpacity = useTransform(smoothProgress, [0, 0.8, 0.9], [0, 0, 1]);
-  const contentY = useTransform(smoothProgress, [0.78, 0.88, 1], [-32, 0, 60]);
+  const contentY = useTransform(smoothProgress, [0.78, 0.88, 1], [-32, 0, 0]);
 
   // Scroll-triggered indicator: appears once video finishes, then glides to bottom on further scroll
   const rawIndicatorY = useTransform(smoothProgress, [0.8, 0.99], [0, 92]);
@@ -340,7 +340,7 @@ export default function HeroSection({
         </div>
 
         {/* Bottom fade */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-22 sm:h-30 md:h-18 bg-gradient-to-t from-neutral-light to-transparent" />
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-22 sm:h-30 md:h-13 bg-gradient-to-t from-neutral-light to-transparent" />
 
         {/* Scroll indicator: hidden while video plays, fades in after completion and glides down */}
         <motion.div
