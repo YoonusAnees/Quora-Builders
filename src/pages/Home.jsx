@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import CountUpModule from "react-countup";
@@ -14,8 +15,30 @@ import { COMPANY, PROJECTS, SERVICES, LOCATIONS, HOME_CONSTRUCTION_BUSINESS_SCHE
 import heroImg from '../assets/Hero.webp';
 import aboutImg from '../assets/aboutquora.webp';
 import GoogleReviews from '../components/GoogleReviews';
+import { fetchProjectsFromApi } from '../utils/api';
 
 export default function Home() {
+  const [featuredProjects, setFeaturedProjects] = useState(() => PROJECTS.slice(0, 3));
+
+  useEffect(() => {
+    let active = true;
+    fetchProjectsFromApi().then((remote) => {
+      if (!active || remote.length === 0) return;
+      const merged = [...remote, ...PROJECTS];
+      const unique = [];
+      const seen = new Set();
+      for (const p of merged) {
+        if (p?.slug && !seen.has(p.slug)) {
+          seen.add(p.slug);
+          unique.push(p);
+        }
+      }
+      setFeaturedProjects(unique.slice(0, 3));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const aboutPoints = [
     "Specialized structural foundation engineering on Kandy's sloped plots.",
     "Certified civil & structural engineers adhering to CIDA/ICTAD guidelines.",
@@ -315,15 +338,16 @@ export default function Home() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {PROJECTS.slice(0, 3).map((project, idx) => (
+            {featuredProjects.map((project, idx) => (
               <ProjectCard
-                key={idx}
+                key={project.slug || idx}
                 image={project.image}
                 title={project.title}
                 location={project.location}
                 category={project.category}
                 description={project.description}
                 slug={project.slug}
+                status={project.status || 'Completed'}
               />
             ))}
           </div>

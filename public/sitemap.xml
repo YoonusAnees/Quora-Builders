@@ -186,4 +186,10 @@
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
+  <url>
+    <loc>https://quorabuilders.com/blog</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

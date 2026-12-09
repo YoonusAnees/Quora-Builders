@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { PROJECTS, COMPANY } from '../config/company';
 import PageWrapper from '../components/PageWrapper';
@@ -5,13 +6,48 @@ import SEO from '../components/SEO';
 import SectionTitle from '../components/SectionTitle';
 import ProjectCard from '../components/ProjectCard';
 import ProjectMediaGallery from '../components/ProjectMediaGallery';
-import { MapPin, Calendar, Layers, Clock, ArrowRight, Phone } from 'lucide-react';
+import { MapPin, Calendar, Layers, Clock, ArrowRight, Phone, CheckCircle2 } from 'lucide-react';
+import { fetchProjectBySlugFromApi, fetchProjectsFromApi } from '../utils/api';
 
 export default function ProjectDetail() {
   const { projectSlug } = useParams();
-  const project = PROJECTS.find(p => p.slug === projectSlug) || PROJECTS[0];
+  const staticMatch = PROJECTS.find((p) => p.slug === projectSlug) || null;
 
-  const relatedProjects = PROJECTS.filter(p => p.slug !== project.slug).slice(0, 3);
+  const [project, setProject] = useState(() => staticMatch || PROJECTS[0]);
+  const [relatedProjects, setRelatedProjects] = useState(() =>
+    PROJECTS.filter((p) => p.slug !== (staticMatch?.slug || projectSlug)).slice(0, 3)
+  );
+
+  useEffect(() => {
+    let active = true;
+
+    fetchProjectBySlugFromApi(projectSlug).then((remote) => {
+      if (!active) return;
+      if (remote) {
+        setProject(remote);
+      } else if (staticMatch) {
+        setProject(staticMatch);
+      }
+    });
+
+    fetchProjectsFromApi().then((list) => {
+      if (!active || list.length === 0) return;
+      const merged = [...list, ...PROJECTS];
+      const unique = [];
+      const seen = new Set([projectSlug]);
+      for (const item of merged) {
+        if (item?.slug && !seen.has(item.slug)) {
+          seen.add(item.slug);
+          unique.push(item);
+        }
+      }
+      setRelatedProjects(unique.slice(0, 3));
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [projectSlug, staticMatch]);
 
   const projectSchema = {
     "@context": "https://schema.org",
@@ -47,9 +83,23 @@ export default function ProjectDetail() {
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-transparent" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="w-8 h-1 bg-accent rounded" />
             <span className="text-accent uppercase tracking-widest text-xs font-bold">Project Portfolio / {project.category}</span>
+            <span
+              className={`inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                String(project.status || '').toLowerCase() === 'ongoing'
+                  ? 'bg-amber-400 text-[#07111f]'
+                  : 'bg-emerald-500 text-white'
+              }`}
+            >
+              {String(project.status || '').toLowerCase() === 'ongoing' ? (
+                <Clock className="h-3 w-3" />
+              ) : (
+                <CheckCircle2 className="h-3 w-3" />
+              )}
+              <span>{String(project.status || '').toLowerCase() === 'ongoing' ? 'Ongoing' : 'Finished'}</span>
+            </span>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight">
             {project.title}
@@ -190,13 +240,14 @@ export default function ProjectDetail() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {relatedProjects.map((proj, idx) => (
               <ProjectCard
-                key={idx}
+                key={proj.slug || idx}
                 image={proj.image}
                 title={proj.title}
                 location={proj.location}
                 category={proj.category}
                 description={proj.description}
                 slug={proj.slug}
+                status={proj.status || 'Completed'}
               />
             ))}
           </div>

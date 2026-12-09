@@ -107,6 +107,7 @@ export default function Footer() {
                 { name: 'Construction Cost Guide 2026', path: '/house-construction-cost-kandy' },
                 { name: 'Services', path: '/services' },
                 { name: 'Project Portfolio', path: '/projects' },
+                { name: 'Blog & Insights', path: '/blog' },
                 { name: 'About Quora Builders', path: '/about' },
                 { name: 'Contact Us', path: '/contact' },
                 { name: 'Privacy Policy', path: '/privacy-policy' }
