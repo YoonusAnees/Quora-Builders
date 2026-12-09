@@ -163,7 +163,7 @@ export default function Navbar() {
                   QUORA
                   <span className="text-[#F07929]">BUILDERS</span>
                 </h1>
-                <p className="text-[9px] sm:text-[10px] tracking-[0.25em] text-[#1843e0] mt-1">
+                <p className="text-[9px] sm:text-[10px] tracking-[0.25em] text-[#31499E] mt-1">
                   Designing & Construction
 
                 </p>
