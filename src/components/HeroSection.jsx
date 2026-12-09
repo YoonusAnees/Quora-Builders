@@ -1,30 +1,38 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import desktopBuildingVideo from "../assets/desktop-building-scrub.mp4";
 import mobileBuildingVideo from "../assets/mobile-building-scrub.mp4";
 
+gsap.registerPlugin(ScrollTrigger);
+
 // Video finishes at 78% of pinned scroll; hero content reveals over the completed building frame
 const VIDEO_COMPLETE_PROGRESS = 0.78;
-// Lower smoothing factor (0.07 per frame) creates a slower, weighted scroll-scrub glide
-const SCRUB_SMOOTHING = 0.07;
+// Lower smoothing factor (0.045 per frame) creates a slower, weighted cinematic scroll-scrub glide
+const SCRUB_SMOOTHING = 0.045;
 
 export default function HeroSection({
   title = "Building Strong Foundations for the Future",
   subtitle = "Quora Builders is a premier construction firm setting new standards in residential, commercial, and industrial development. We combine innovative architecture with durable craftsmanship.",
-  height = "h-[280vh] md:h-[360vh]",
+  height = "h-[400vh] md:h-[520vh]",
 }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
+  const overlayPrimaryRef = useRef(null);
+  const overlayBlackRef = useRef(null);
+  const blurWrapperRef = useRef(null);
+  const blurTopRef = useRef(null);
+  const blurBottomRef = useRef(null);
+  const contentRef = useRef(null);
+  const scrollIndicatorWrapperRef = useRef(null);
+  const scrollIndicatorBtnRef = useRef(null);
+
   const targetTimeRef = useRef(0.02);
   const scrubTimeRef = useRef(0.02);
+  const scrollProgressRef = useRef(0);
   const rafIdRef = useRef(null);
   const hasPrimedRef = useRef(false);
 
@@ -45,37 +53,7 @@ export default function HeroSection({
 
   const activeVideoSrc = isDesktop ? desktopBuildingVideo : mobileBuildingVideo;
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 80px", "end end"],
-  });
-
-  // Weighted spring lag so UI fades/slides stay smoothly synced with slower video scrub
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 26,
-    mass: 0.45,
-  });
-
-  // Content & readability overlay reveal ONLY after video finishes (scroll >= 78%), gliding downward with scroll
-  const overlayOpacity = useTransform(smoothProgress, [0, 0.78, 0.88], [0, 0, 1]);
-  const contentOpacity = useTransform(smoothProgress, [0, 0.8, 0.9], [0, 0, 1]);
-  const contentY = useTransform(smoothProgress, [0.78, 0.88, 1], [-32, 0, 0]);
-
-  // Scroll-triggered indicator: appears once video finishes, then glides to bottom on further scroll
-  const rawIndicatorY = useTransform(smoothProgress, [0.8, 0.99], [0, 92]);
-  const scrollIndicatorY = useSpring(rawIndicatorY, {
-    stiffness: 180,
-    damping: 26,
-    mass: 0.4,
-  });
-  const scrollIndicatorColor = useTransform(
-    smoothProgress,
-    [0.8, 0.95],
-    ["rgba(255, 255, 255, 0.75)", "rgba(11, 25, 44, 0.85)"]
-  );
-
-  // Smooth rAF video scrubbing with 0.15 trailing inertia so discrete wheel ticks glide effortlessly
+  // Smooth rAF video scrubbing with 0.07 trailing inertia so discrete wheel ticks glide effortlessly
   const startScrubLoop = useCallback(() => {
     if (rafIdRef.current !== null) return;
 
@@ -142,7 +120,7 @@ export default function HeroSection({
     const minFrame = Math.min(0.02, video.duration);
     const videoProgress = Math.min(
       1,
-      Math.max(0, scrollYProgress.get() / VIDEO_COMPLETE_PROGRESS)
+      Math.max(0, scrollProgressRef.current / VIDEO_COMPLETE_PROGRESS)
     );
     const target = Math.max(minFrame, videoProgress * video.duration);
 
@@ -153,7 +131,7 @@ export default function HeroSection({
     targetTimeRef.current = target;
     scrubTimeRef.current = target;
     hasPrimedRef.current = true;
-  }, [scrollYProgress]);
+  }, []);
 
   // Unlock iOS Safari programmatic video.currentTime scrubbing on mount (muted) + touchstart fallback
   useEffect(() => {
@@ -186,10 +164,11 @@ export default function HeroSection({
     return () => {
       window.removeEventListener("touchstart", tryMutedUnlock);
     };
-  }, [primeInitialFrame]);
+  }, [activeVideoSrc, primeInitialFrame]);
 
-  // Handle cached metadata & clean up any pending rAF tick on unmount
+  // Handle cached metadata & clean up any pending rAF tick on video switch or unmount
   useEffect(() => {
+    hasPrimedRef.current = false;
     const video = videoRef.current;
     if (video && video.readyState >= 1) {
       primeInitialFrame();
@@ -201,14 +180,130 @@ export default function HeroSection({
         rafIdRef.current = null;
       }
     };
-  }, [primeInitialFrame]);
+  }, [activeVideoSrc, primeInitialFrame]);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    syncProgressToTarget(latest);
+  // GSAP ScrollTrigger & post-video reveal choreography (scoped for React 19 Strict Mode cleanup)
+  useGSAP(
+    () => {
+      gsap.set(
+        [
+          overlayPrimaryRef.current,
+          overlayBlackRef.current,
+          blurWrapperRef.current,
+        ],
+        { opacity: 0 }
+      );
+      gsap.set(contentRef.current, { opacity: 0, y: -32 });
+      gsap.set(scrollIndicatorWrapperRef.current, { opacity: 0, y: 0 });
+      gsap.set(scrollIndicatorBtnRef.current, {
+        color: "rgba(255, 255, 255, 0.75)",
+      });
 
-    const interactive = latest >= 0.81;
-    setIsContentInteractive((prev) => (prev === interactive ? prev : interactive));
-  });
+      // Continuous subtle float on decorative ambient blur circles
+      gsap.fromTo(
+        blurTopRef.current,
+        { y: 0, opacity: 0.35 },
+        {
+          y: -20,
+          opacity: 0.55,
+          duration: 3,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        }
+      );
+
+      gsap.fromTo(
+        blurBottomRef.current,
+        { y: 0, opacity: 0.25 },
+        {
+          y: 18,
+          opacity: 0.45,
+          duration: 3.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        }
+      );
+
+      // Gentle continuous vertical bounce on the scroll-down chevron button
+      gsap.fromTo(
+        scrollIndicatorBtnRef.current,
+        { y: 0 },
+        {
+          y: 8,
+          duration: 1,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        }
+      );
+
+      // Normalized 0..1 timeline aligned with scroll milestones after video finishes
+      const revealTimeline = gsap.timeline({ paused: true });
+      revealTimeline.to({}, { duration: 1 }, 0);
+
+      revealTimeline.to(
+        [
+          overlayPrimaryRef.current,
+          overlayBlackRef.current,
+          blurWrapperRef.current,
+        ],
+        { opacity: 1, duration: 0.1, ease: "none" },
+        0.78
+      );
+
+      revealTimeline.to(
+        contentRef.current,
+        { y: 0, duration: 0.1, ease: "none" },
+        0.78
+      );
+
+      revealTimeline.to(
+        [contentRef.current, scrollIndicatorWrapperRef.current],
+        { opacity: 1, duration: 0.1, ease: "none" },
+        0.8
+      );
+
+      revealTimeline.to(
+        scrollIndicatorWrapperRef.current,
+        { y: 92, duration: 0.19, ease: "none" },
+        0.8
+      );
+
+      revealTimeline.to(
+        scrollIndicatorBtnRef.current,
+        { color: "rgba(11, 25, 44, 0.85)", duration: 0.15, ease: "none" },
+        0.8
+      );
+
+      ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: "top 80px",
+        end: "bottom bottom",
+        scrub: true,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const progress = self.progress;
+          scrollProgressRef.current = progress;
+          syncProgressToTarget(progress);
+
+          gsap.to(revealTimeline, {
+            progress,
+            duration: 0.55,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
+
+          const interactive = progress >= 0.81;
+          setIsContentInteractive((prev) =>
+            prev === interactive ? prev : interactive
+          );
+        },
+      });
+    },
+    { scope: containerRef, dependencies: [activeVideoSrc] }
+  );
 
   const handleLoadedMetadata = () => {
     primeInitialFrame();
@@ -248,6 +343,7 @@ export default function HeroSection({
         {/* Scroll-scrubbed architectural transformation video */}
         <div className="absolute inset-0 z-0 h-full w-full overflow-hidden bg-primary">
           <video
+            key={activeVideoSrc}
             ref={videoRef}
             src={activeVideoSrc}
             autoPlay
@@ -263,40 +359,39 @@ export default function HeroSection({
           />
 
           {/* Readability gradient revealed after video finishes */}
-          <motion.div
-            style={{ opacity: overlayOpacity }}
+          <div
+            ref={overlayPrimaryRef}
             className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/30"
           />
-          <motion.div
-            style={{ opacity: overlayOpacity }}
+          <div
+            ref={overlayBlackRef}
             className="pointer-events-none absolute inset-0 bg-black/20"
           />
         </div>
 
         {/* Decorative blur circles (fade in with final hero content) */}
-        <motion.div
-          style={{ opacity: overlayOpacity }}
+        <div
+          ref={blurWrapperRef}
           className="pointer-events-none absolute inset-0 z-0"
         >
-          <motion.div
-            animate={{ y: [0, -20, 0], opacity: [0.35, 0.55, 0.35] }}
-            transition={{ duration: 6, repeat: Infinity }}
+          <div
+            ref={blurTopRef}
             className="absolute right-10 top-28 hidden h-52 w-52 rounded-full bg-accent/20 blur-3xl lg:block"
           />
 
-          <motion.div
-            animate={{ y: [0, 18, 0], opacity: [0.25, 0.45, 0.25] }}
-            transition={{ duration: 7, repeat: Infinity }}
+          <div
+            ref={blurBottomRef}
             className="absolute bottom-20 left-10 hidden h-44 w-44 rounded-full bg-white/10 blur-3xl md:block"
           />
-        </motion.div>
+        </div>
 
         {/* Original hero content sizing & layout, shown once the video finishes */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-0 pb-24 sm:px-6 md:pt-8 md:pb-20 lg:px-8">
-          <motion.div
-            style={{ opacity: contentOpacity, y: contentY }}
-            className={`max-w-4xl ${isContentInteractive ? "pointer-events-auto" : "pointer-events-none"
-              }`}
+          <div
+            ref={contentRef}
+            className={`max-w-4xl ${
+              isContentInteractive ? "pointer-events-auto" : "pointer-events-none"
+            }`}
           >
             <div className="mb-4 flex items-center gap-3 sm:mb-6">
               <span className="h-1 w-10 rounded-full bg-accent sm:w-12" />
@@ -336,23 +431,22 @@ export default function HeroSection({
                 Contact Us
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Bottom fade */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-22 sm:h-30 md:h-13 bg-gradient-to-t from-neutral-light to-transparent" />
 
         {/* Scroll indicator: hidden while video plays, fades in after completion and glides down */}
-        <motion.div
-          style={{ y: scrollIndicatorY, opacity: contentOpacity }}
-          className={`absolute bottom-[15%] md:bottom-26 left-1/2 z-20 -translate-x-1/2 ${isContentInteractive ? "pointer-events-auto" : "pointer-events-none"
-            }`}
+        <div
+          ref={scrollIndicatorWrapperRef}
+          className={`absolute bottom-[15%] md:bottom-26 left-1/2 z-20 -translate-x-1/2 ${
+            isContentInteractive ? "pointer-events-auto" : "pointer-events-none"
+          }`}
         >
-          <motion.button
+          <button
+            ref={scrollIndicatorBtnRef}
             type="button"
-            style={{ color: scrollIndicatorColor }}
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
             onClick={handleScrollDown}
             className="flex flex-col items-center cursor-pointer transition-opacity duration-300 hover:opacity-100"
           >
@@ -360,8 +454,8 @@ export default function HeroSection({
               Scroll Down
             </span>
             <ChevronDown className="h-4 w-4" />
-          </motion.button>
-        </motion.div>
+          </button>
+        </div>
       </div>
     </section>
   );
