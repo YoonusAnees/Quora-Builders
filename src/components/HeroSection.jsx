@@ -8,48 +8,74 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import buildingVideo from "../assets/building-scrub.mp4";
+import desktopBuildingVideo from "../assets/desktop-building-scrub.mp4";
+import mobileBuildingVideo from "../assets/mobile-building-scrub.mp4";
 
-// Video finishes at 72% of pinned scroll; hero content reveals over the completed building frame
-const VIDEO_COMPLETE_PROGRESS = 0.72;
+// Video finishes at 78% of pinned scroll; hero content reveals over the completed building frame
+const VIDEO_COMPLETE_PROGRESS = 0.78;
+// Lower smoothing factor (0.07 per frame) creates a slower, weighted scroll-scrub glide
+const SCRUB_SMOOTHING = 0.07;
 
 export default function HeroSection({
   title = "Building Strong Foundations for the Future",
   subtitle = "Quora Builders is a premier construction firm setting new standards in residential, commercial, and industrial development. We combine innovative architecture with durable craftsmanship.",
-  height = "h-[160vh] md:h-[200vh]",
+  height = "h-[280vh] md:h-[360vh]",
 }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const targetTimeRef = useRef(0.02);
+  const scrubTimeRef = useRef(0.02);
   const rafIdRef = useRef(null);
   const hasPrimedRef = useRef(false);
 
   const [isContentInteractive, setIsContentInteractive] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 768 : true
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const handleMediaChange = () => {
+      hasPrimedRef.current = false;
+      setIsDesktop(mediaQuery.matches);
+    };
+    mediaQuery.addEventListener("change", handleMediaChange);
+    return () => mediaQuery.removeEventListener("change", handleMediaChange);
+  }, []);
+
+  const activeVideoSrc = isDesktop ? desktopBuildingVideo : mobileBuildingVideo;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 80px", "end end"],
   });
 
-  // Content & readability overlay reveal ONLY after video finishes (scroll >= 72%)
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.72, 0.84], [0, 0, 1]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.74, 0.86], [0, 0, 1]);
-  const contentY = useTransform(scrollYProgress, [0.74, 0.86], [28, 0]);
+  // Weighted spring lag so UI fades/slides stay smoothly synced with slower video scrub
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 26,
+    mass: 0.45,
+  });
+
+  // Content & readability overlay reveal ONLY after video finishes (scroll >= 78%), gliding downward with scroll
+  const overlayOpacity = useTransform(smoothProgress, [0, 0.78, 0.88], [0, 0, 1]);
+  const contentOpacity = useTransform(smoothProgress, [0, 0.8, 0.9], [0, 0, 1]);
+  const contentY = useTransform(smoothProgress, [0.78, 0.88, 1], [-32, 0, 60]);
 
   // Scroll-triggered indicator: appears once video finishes, then glides to bottom on further scroll
-  const rawIndicatorY = useTransform(scrollYProgress, [0.74, 0.98], [0, 92]);
+  const rawIndicatorY = useTransform(smoothProgress, [0.8, 0.99], [0, 92]);
   const scrollIndicatorY = useSpring(rawIndicatorY, {
     stiffness: 180,
     damping: 26,
     mass: 0.4,
   });
   const scrollIndicatorColor = useTransform(
-    scrollYProgress,
-    [0.74, 0.94],
+    smoothProgress,
+    [0.8, 0.95],
     ["rgba(255, 255, 255, 0.75)", "rgba(11, 25, 44, 0.85)"]
   );
 
-  // Smooth rAF video scrubbing synced with scroll progress without dropping trailing frames on seek
+  // Smooth rAF video scrubbing with 0.15 trailing inertia so discrete wheel ticks glide effortlessly
   const startScrubLoop = useCallback(() => {
     if (rafIdRef.current !== null) return;
 
@@ -61,14 +87,24 @@ export default function HeroSection({
       }
 
       const target = targetTimeRef.current;
-      const diff = target - video.currentTime;
+      const diff = target - scrubTimeRef.current;
 
-      if (!video.seeking && Math.abs(diff) > 0.01) {
-        video.currentTime =
-          Math.abs(diff) > 0.04 ? video.currentTime + diff * 0.35 : target;
+      if (Math.abs(diff) > 0.005) {
+        scrubTimeRef.current += diff * SCRUB_SMOOTHING;
+      } else {
+        scrubTimeRef.current = target;
       }
 
-      if (video.seeking || Math.abs(target - video.currentTime) > 0.01) {
+      if (
+        !video.seeking &&
+        Math.abs(scrubTimeRef.current - video.currentTime) > 0.012
+      ) {
+        video.currentTime = scrubTimeRef.current;
+      }
+
+      const remaining = Math.abs(target - scrubTimeRef.current);
+      const videoLag = Math.abs(target - video.currentTime);
+      if (video.seeking || remaining > 0.005 || videoLag > 0.02) {
         rafIdRef.current = window.requestAnimationFrame(tick);
       } else {
         rafIdRef.current = null;
@@ -115,6 +151,7 @@ export default function HeroSection({
       video.currentTime = target;
     }
     targetTimeRef.current = target;
+    scrubTimeRef.current = target;
     hasPrimedRef.current = true;
   }, [scrollYProgress]);
 
@@ -169,7 +206,7 @@ export default function HeroSection({
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     syncProgressToTarget(latest);
 
-    const interactive = latest >= 0.76;
+    const interactive = latest >= 0.81;
     setIsContentInteractive((prev) => (prev === interactive ? prev : interactive));
   });
 
@@ -212,7 +249,7 @@ export default function HeroSection({
         <div className="absolute inset-0 z-0 h-full w-full overflow-hidden bg-primary">
           <video
             ref={videoRef}
-            src={buildingVideo}
+            src={activeVideoSrc}
             autoPlay
             muted
             playsInline
@@ -255,7 +292,7 @@ export default function HeroSection({
         </motion.div>
 
         {/* Original hero content sizing & layout, shown once the video finishes */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-0 pb-20 sm:px-6 md:pt-8 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-0 pb-24 sm:px-6 md:pt-8 md:pb-20 lg:px-8">
           <motion.div
             style={{ opacity: contentOpacity, y: contentY }}
             className={`max-w-4xl ${isContentInteractive ? "pointer-events-auto" : "pointer-events-none"
