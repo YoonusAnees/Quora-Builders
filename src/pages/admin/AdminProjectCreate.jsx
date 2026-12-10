@@ -9,10 +9,10 @@ import {
   Plus,
   Trash2,
 } from 'lucide-react';
-import SEO from '../components/SEO';
-import AdminNav from '../components/AdminNav';
-import { apiRequest, fetchProjectsFromApi, getAdminToken } from '../utils/api';
-import { getOptimizedImageUrl, uploadToCloudinary } from '../utils/cloudinary';
+import SEO from '../../components/SEO';
+import AdminNav from './AdminNav';
+import { apiRequest, fetchProjectsFromApi, getAdminToken } from '../../utils/api';
+import { getOptimizedImageUrl, uploadToCloudinary } from '../../utils/cloudinary';
 
 export default function AdminProjectCreate() {
   const navigate = useNavigate();
@@ -203,7 +203,7 @@ export default function AdminProjectCreate() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-light">
+    <div className="min-h-screen bg-neutral-light lg:pl-64">
       <SEO
         title="Insert Project | Quora Builders Admin"
         description="Admin project uploader."
@@ -212,12 +212,12 @@ export default function AdminProjectCreate() {
 
       <AdminNav />
 
-      <section className="py-10 bg-neutral-light">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 sm:p-8 space-y-6">
+      <section className="py-6 sm:py-10 bg-neutral-light">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
+          <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-4 sm:p-8 space-y-5 sm:space-y-6">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-primary">Insert New Project</h1>
-              <p className="text-sm text-neutral-muted mt-1">
+              <h1 className="text-xl sm:text-3xl font-black text-primary">Insert New Project</h1>
+              <p className="text-xs sm:text-sm text-neutral-muted mt-1">
                 Upload project photos and walkthrough videos via Cloudinary and publish directly to your public Projects portfolio.
               </p>
             </div>
@@ -236,7 +236,7 @@ export default function AdminProjectCreate() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-extrabold uppercase text-primary mb-1">Project Title *</label>
@@ -262,7 +262,7 @@ export default function AdminProjectCreate() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 <div>
                   <label className="block text-xs font-extrabold uppercase text-primary mb-1">Category</label>
                   <select
@@ -308,7 +308,7 @@ export default function AdminProjectCreate() {
                     className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-neutral-light border border-gray-200 focus:outline-none focus:border-accent"
                   />
                 </div>
-                <div>
+                <div className="sm:col-span-2 lg:col-span-1">
                   <label className="block text-xs font-extrabold uppercase text-primary mb-1">Completion Year</label>
                   <input
                     name="year"
@@ -372,7 +372,7 @@ export default function AdminProjectCreate() {
                     value={coverImage}
                     onChange={(e) => setCoverImage(e.target.value)}
                     placeholder="https://res.cloudinary.com/..."
-                    className="flex-1 px-3.5 py-2 text-sm rounded-lg bg-white border border-gray-200 focus:outline-none focus:border-accent"
+                    className="flex-1 w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-gray-200 focus:outline-none focus:border-accent"
                   />
                 </div>
                 {coverImage && (
@@ -386,7 +386,7 @@ export default function AdminProjectCreate() {
 
               {/* Gallery Photos & Videos Upload (Cloudinary) */}
               <div className="border border-gray-200 rounded-xl p-4 bg-neutral-light space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-extrabold uppercase text-primary">
                       Project Gallery Photos & Videos (Optional)
@@ -395,7 +395,7 @@ export default function AdminProjectCreate() {
                       Upload multiple images/MP4 videos to Cloudinary or add YouTube/Vimeo video links.
                     </p>
                   </div>
-                  <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-primary text-xs font-black cursor-pointer">
+                  <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-primary text-xs font-black cursor-pointer w-full sm:w-auto shrink-0">
                     {uploadingGallery ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
                     <span>{uploadingGallery ? 'Uploading Media...' : 'Upload Photos / Videos'}</span>
                     <input
@@ -409,11 +409,11 @@ export default function AdminProjectCreate() {
                 </div>
 
                 {/* Add YouTube / Cloudinary URL manually */}
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                   <select
                     value={manualMediaType}
                     onChange={(e) => setManualMediaType(e.target.value)}
-                    className="sm:col-span-2 px-2.5 py-2 text-xs rounded-lg bg-white border border-gray-200"
+                    className="sm:col-span-2 px-2.5 py-2.5 text-xs rounded-lg bg-white border border-gray-200"
                   >
                     <option value="video">Video</option>
                     <option value="image">Photo</option>
@@ -423,19 +423,19 @@ export default function AdminProjectCreate() {
                     value={manualMediaUrl}
                     onChange={(e) => setManualMediaUrl(e.target.value)}
                     placeholder="Paste YouTube, Vimeo, or Cloudinary URL"
-                    className="sm:col-span-5 px-3 py-2 text-xs rounded-lg bg-white border border-gray-200"
+                    className="sm:col-span-5 px-3 py-2.5 text-xs rounded-lg bg-white border border-gray-200"
                   />
                   <input
                     type="text"
                     value={manualMediaCaption}
                     onChange={(e) => setManualMediaCaption(e.target.value)}
                     placeholder="Caption (optional)"
-                    className="sm:col-span-3 px-3 py-2 text-xs rounded-lg bg-white border border-gray-200"
+                    className="sm:col-span-3 px-3 py-2.5 text-xs rounded-lg bg-white border border-gray-200"
                   />
                   <button
                     type="button"
                     onClick={handleAddManualMedia}
-                    className="sm:col-span-2 bg-primary text-white text-xs font-bold rounded-lg px-3 py-2 hover:bg-primary-light cursor-pointer"
+                    className="sm:col-span-2 bg-primary text-white text-xs font-bold rounded-lg px-3 py-2.5 hover:bg-primary-light cursor-pointer"
                   >
                     Add URL
                   </button>
@@ -533,13 +533,13 @@ export default function AdminProjectCreate() {
 
           {/* Existing MongoDB Projects List */}
           {existingProjects.length > 0 && (
-            <div className="bg-white rounded-2xl shadow border border-gray-200 p-6 sm:p-8 space-y-4">
-              <h2 className="text-lg font-extrabold text-primary">
+            <div className="bg-white rounded-2xl shadow border border-gray-200 p-4 sm:p-8 space-y-4">
+              <h2 className="text-base sm:text-lg font-extrabold text-primary">
                 Published Database Projects ({existingProjects.length})
               </h2>
               <div className="divide-y divide-gray-100">
                 {existingProjects.map((proj) => (
-                  <div key={proj._id} className="py-3 flex items-center justify-between gap-4">
+                  <div key={proj._id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <img
                         src={getOptimizedImageUrl(proj.image, 200)}
@@ -549,7 +549,7 @@ export default function AdminProjectCreate() {
                       <div className="min-w-0">
                         <Link
                           to={`/projects/${proj.slug}`}
-                          className="font-bold text-sm text-primary hover:text-accent truncate block"
+                          className="font-bold text-sm text-primary hover:text-accent line-clamp-2 sm:truncate block"
                         >
                           {proj.title}
                         </Link>
@@ -561,7 +561,7 @@ export default function AdminProjectCreate() {
                     <button
                       type="button"
                       onClick={() => handleDeleteProject(proj._id)}
-                      className="p-2 text-neutral-muted hover:text-red-600 rounded-lg hover:bg-red-50 cursor-pointer shrink-0"
+                      className="p-2 text-neutral-muted hover:text-red-600 rounded-lg hover:bg-red-50 cursor-pointer shrink-0 self-end sm:self-center"
                       title="Delete project"
                     >
                       <Trash2 className="w-4 h-4" />

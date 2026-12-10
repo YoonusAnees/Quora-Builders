@@ -20,11 +20,13 @@ const CostGuide = lazy(() => import('./pages/CostGuide'));
 const GuideDetail = lazy(() => import('./pages/GuideDetail'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
-const AdminLogin = lazy(() => import('./pages/AdminLogin'));
-const AdminRegister = lazy(() => import('./pages/AdminRegister'));
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
-const AdminProjectCreate = lazy(() => import('./pages/AdminProjectCreate'));
-const AdminBlogCreate = lazy(() => import('./pages/AdminBlogCreate'));
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
+const AdminRegister = lazy(() => import('./pages/admin/AdminRegister'));
+const AdminResetPassword = lazy(() => import('./pages/admin/AdminResetPassword'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const AdminProjectCreate = lazy(() => import('./pages/admin/AdminProjectCreate'));
+const AdminBlogCreate = lazy(() => import('./pages/admin/AdminBlogCreate'));
+const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
 const LegalNotice = lazy(() => import('./pages/LegalNotice'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -69,8 +71,11 @@ function AdminRoutes() {
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/register" element={<AdminRegister />} />
+            <Route path="/admin/reset-password" element={<AdminResetPassword />} />
+            <Route path="/admin/forgot-password" element={<AdminResetPassword />} />
             <Route path="/admin/projects/new" element={<AdminProjectCreate />} />
             <Route path="/admin/blogs/new" element={<AdminBlogCreate />} />
+            <Route path="/admin/users" element={<AdminUsers />} />
             <Route path="*" element={<AdminLogin />} />
           </Routes>
         </Suspense>

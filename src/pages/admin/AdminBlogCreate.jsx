@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, ImagePlus, Loader2, Trash2 } from 'lucide-react';
-import SEO from '../components/SEO';
-import AdminNav from '../components/AdminNav';
-import { apiRequest, fetchBlogsFromApi, getAdminToken, getStoredAdmin } from '../utils/api';
-import { getOptimizedImageUrl, uploadToCloudinary } from '../utils/cloudinary';
+import SEO from '../../components/SEO';
+import AdminNav from './AdminNav';
+import { apiRequest, fetchBlogsFromApi, getAdminToken, getStoredAdmin } from '../../utils/api';
+import { getOptimizedImageUrl, uploadToCloudinary } from '../../utils/cloudinary';
 
 export default function AdminBlogCreate() {
   const navigate = useNavigate();
@@ -132,7 +132,7 @@ export default function AdminBlogCreate() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-light">
+    <div className="min-h-screen bg-neutral-light lg:pl-64">
       <SEO
         title="Insert Blog | Quora Builders Admin"
         description="Admin blog publisher."
@@ -141,12 +141,12 @@ export default function AdminBlogCreate() {
 
       <AdminNav />
 
-      <section className="py-10 bg-neutral-light">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 sm:p-8 space-y-6">
+      <section className="py-6 sm:py-10 bg-neutral-light">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
+          <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-4 sm:p-8 space-y-5 sm:space-y-6">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-primary">Insert New Blog Post</h1>
-              <p className="text-sm text-neutral-muted mt-1">
+              <h1 className="text-xl sm:text-3xl font-black text-primary">Insert New Blog Post</h1>
+              <p className="text-xs sm:text-sm text-neutral-muted mt-1">
                 Publish engineering guides, Kandy construction updates, and site stories directly to your public Blog page.
               </p>
             </div>
@@ -238,7 +238,7 @@ export default function AdminBlogCreate() {
                     value={coverImage}
                     onChange={(e) => setCoverImage(e.target.value)}
                     placeholder="https://res.cloudinary.com/..."
-                    className="flex-1 px-3.5 py-2 text-sm rounded-lg bg-white border border-gray-200 focus:outline-none focus:border-accent"
+                    className="flex-1 w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-gray-200 focus:outline-none focus:border-accent"
                   />
                 </div>
                 {coverImage && (
@@ -266,7 +266,7 @@ export default function AdminBlogCreate() {
                     value={videoUrl}
                     onChange={(e) => setVideoUrl(e.target.value)}
                     placeholder="https://youtu.be/... or https://res.cloudinary.com/.../video.mp4"
-                    className="flex-1 px-3.5 py-2 text-sm rounded-lg bg-white border border-gray-200 focus:outline-none focus:border-accent"
+                    className="flex-1 w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-gray-200 focus:outline-none focus:border-accent"
                   />
                 </div>
               </div>
@@ -310,17 +310,17 @@ export default function AdminBlogCreate() {
           </div>
 
           {existingBlogs.length > 0 && (
-            <div className="bg-white rounded-2xl shadow border border-gray-200 p-6 sm:p-8 space-y-4">
-              <h2 className="text-lg font-extrabold text-primary">
+            <div className="bg-white rounded-2xl shadow border border-gray-200 p-4 sm:p-8 space-y-4">
+              <h2 className="text-base sm:text-lg font-extrabold text-primary">
                 Published Database Blog Posts ({existingBlogs.length})
               </h2>
               <div className="divide-y divide-gray-100">
                 {existingBlogs.map((post) => (
-                  <div key={post._id} className="py-3 flex items-center justify-between gap-4">
+                  <div key={post._id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                     <div className="min-w-0">
                       <Link
                         to={`/blog/${post.slug}`}
-                        className="font-bold text-sm text-primary hover:text-accent truncate block"
+                        className="font-bold text-sm text-primary hover:text-accent line-clamp-2 sm:truncate block"
                       >
                         {post.title}
                       </Link>
@@ -331,7 +331,7 @@ export default function AdminBlogCreate() {
                     <button
                       type="button"
                       onClick={() => handleDeleteBlog(post._id)}
-                      className="p-2 text-neutral-muted hover:text-red-600 rounded-lg hover:bg-red-50 cursor-pointer shrink-0"
+                      className="p-2 text-neutral-muted hover:text-red-600 rounded-lg hover:bg-red-50 cursor-pointer shrink-0 self-end sm:self-center"
                       title="Delete blog post"
                     >
                       <Trash2 className="w-4 h-4" />
