@@ -38,7 +38,7 @@ export const COMPANY = {
 
 export const HOME_CONSTRUCTION_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
+  "@type": "BuildingAndConstructionBusiness",
   "@id": "https://quorabuilders.com/#organization",
   "name": "Quora Builders",
   "alternateName": ["QuoraBuilders", "Quora Builder"],

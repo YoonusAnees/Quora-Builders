@@ -28,7 +28,7 @@ html {
 body {
   background-color: var(--color-neutral-light);
   color: var(--color-neutral-dark);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Premium Scrollbar */
