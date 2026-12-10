@@ -18,10 +18,19 @@ const KandyLocalSEO = lazy(() => import('./pages/KandyLocalSEO'));
 const LocationDetail = lazy(() => import('./pages/LocationDetail'));
 const CostGuide = lazy(() => import('./pages/CostGuide'));
 const GuideDetail = lazy(() => import('./pages/GuideDetail'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogDetail = lazy(() => import('./pages/BlogDetail'));
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
+const AdminRegister = lazy(() => import('./pages/admin/AdminRegister'));
+const AdminResetPassword = lazy(() => import('./pages/admin/AdminResetPassword'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const AdminProjectCreate = lazy(() => import('./pages/admin/AdminProjectCreate'));
+const AdminBlogCreate = lazy(() => import('./pages/admin/AdminBlogCreate'));
+const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
 const LegalNotice = lazy(() => import('./pages/LegalNotice'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
-function AnimatedRoutes() {
+function PublicRoutes() {
   const location = useLocation();
 
   return (
@@ -39,6 +48,8 @@ function AnimatedRoutes() {
           <Route path="/house-construction-cost-kandy" element={<CostGuide />} />
           <Route path="/costs" element={<CostGuide />} />
           <Route path="/guides/:guideSlug" element={<GuideDetail />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:blogSlug" element={<BlogDetail />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<LegalNotice />} />
           <Route path="*" element={<NotFound />} />
@@ -48,20 +59,61 @@ function AnimatedRoutes() {
   );
 }
 
-function App() {
+function AdminRoutes() {
+  const location = useLocation();
+
   return (
-    <Router>
-      <ScrollToTop />
+    <div className="min-h-screen bg-[#07111f] font-sans text-neutral-dark antialiased">
+      <RouteErrorBoundary key={location.pathname}>
+        <Suspense fallback={<div className="min-h-screen bg-[#07111f]" />}>
+          <Routes location={location} key={location.pathname}>
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/register" element={<AdminRegister />} />
+            <Route path="/admin/reset-password" element={<AdminResetPassword />} />
+            <Route path="/admin/forgot-password" element={<AdminResetPassword />} />
+            <Route path="/admin/projects/new" element={<AdminProjectCreate />} />
+            <Route path="/admin/blogs/new" element={<AdminBlogCreate />} />
+            <Route path="/admin/users" element={<AdminUsers />} />
+            <Route path="*" element={<AdminLogin />} />
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
+    </div>
+  );
+}
+
+function AppShell() {
+  const location = useLocation();
+  const isAdminRoute =
+    location.pathname === '/admin' || location.pathname.startsWith('/admin/');
+
+  if (isAdminRoute) {
+    return <AdminRoutes />;
+  }
+
+  return (
+    <>
       <ConstructionPageTransition />
       <WillemLoader>
         <div className="flex flex-col min-h-screen bg-neutral-light font-sans text-neutral-dark antialiased">
           <Navbar />
           <main className="grow">
-            <AnimatedRoutes />
+            <PublicRoutes />
           </main>
           <Footer />
         </div>
       </WillemLoader>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <ScrollToTop />
+      <AppShell />
     </Router>
   );
 }

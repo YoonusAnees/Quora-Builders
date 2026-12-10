@@ -11,7 +11,12 @@ const ROUTE_TITLES = {
   "/contact": "SITE CONSULTATION ",
   "/house-construction-kandy": "HILLSIDE FOUNDATIONS",
   "/house-construction-cost-kandy": "COST GUIDE ",
+  "/blog": "ENGINEERING BLOG",
   "/privacy-policy": "PRIVACY POLICY",
+  "/admin/login": "ADMIN PORTAL",
+  "/admin/register": "ADMIN SETUP",
+  "/admin/projects/new": "INSERT PROJECT",
+  "/admin/blogs/new": "INSERT BLOG",
 };
 
 export default function ConstructionPageTransition() {

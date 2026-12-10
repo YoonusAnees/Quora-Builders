@@ -7,7 +7,8 @@ export default function SEO({
   canonical,
   type = "website",
   image = "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200",
-  schema = null
+  schema = null,
+  noIndex = false
 }) {
   const fullTitle = title
     ? (title.includes('Quora Builder') ? title : `${title} | Quora Builders`)
@@ -39,6 +40,12 @@ export default function SEO({
 
     // 2. Standard Meta Tags
     updateMetaTag('meta[name="description"]', 'name', 'description', metaDescription);
+    updateMetaTag(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      noIndex ? 'noindex, nofollow' : 'index, follow'
+    );
 
     // 3. Open Graph Meta Tags
     updateMetaTag('meta[property="og:title"]', 'property', 'og:title', fullTitle);
@@ -79,7 +86,7 @@ export default function SEO({
     } else if (scriptElement) {
       scriptElement.remove();
     }
-  }, [fullTitle, metaDescription, canonicalUrl, type, image, schema]);
+  }, [fullTitle, metaDescription, canonicalUrl, type, image, schema, noIndex]);
 
   // React 19 native document metadata hoisting
   return (

@@ -12,7 +12,6 @@ export function getOptimizedImageUrl(url, width = 800) {
   if (!url || typeof url !== 'string') return url;
   if (!url.includes('/upload/')) return url;
 
-  // Avoid double-injecting if optimization flags are already present
   if (/\/upload\/[^/]*f_auto/.test(url)) {
     return url;
   }
@@ -24,18 +23,28 @@ export function getOptimizedImageUrl(url, width = 800) {
 }
 
 /**
- * Uploads an image file directly from the browser to Cloudinary using an unsigned preset.
+ * Uploads an image or video file directly from the browser to Cloudinary using an unsigned preset.
  *
- * @param {File} file - Local image File selected by the user.
- * @returns {Promise<{ url: string, publicId: string, displayName: string }>}
+ * @param {File} file - Local image or video File selected by the user.
+ * @param {{ allowVideo?: boolean }} [options]
+ * @returns {Promise<{ url: string, publicId: string, displayName: string, resourceType: 'image' | 'video' }>}
  */
-export async function uploadToCloudinary(file) {
+export async function uploadToCloudinary(file, options = {}) {
+  const { allowVideo = false } = options;
+
   if (!file) {
     throw new Error('No file provided for upload.');
   }
 
-  if (file.type && !file.type.startsWith('image/')) {
-    throw new Error(`"${file.name}" is not a valid image file.`);
+  const isImage = file.type?.startsWith('image/');
+  const isVideo = file.type?.startsWith('video/');
+
+  if (file.type && !isImage && !(allowVideo && isVideo)) {
+    throw new Error(
+      allowVideo
+        ? `"${file.name}" is not a valid image or video file.`
+        : `"${file.name}" is not a valid image file.`
+    );
   }
 
   const cloudName = (import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || '').trim();
@@ -57,7 +66,8 @@ export async function uploadToCloudinary(file) {
   formData.append('file', file);
   formData.append('upload_preset', uploadPreset);
 
-  const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`;
+  const resourceSegment = isVideo ? 'video' : 'image';
+  const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/${resourceSegment}/upload`;
   const res = await fetch(endpoint, {
     method: 'POST',
     body: formData,
@@ -85,5 +95,6 @@ export async function uploadToCloudinary(file) {
     url: data.secure_url,
     publicId: data.public_id,
     displayName: data.display_name || file.name,
+    resourceType: data.resource_type === 'video' || isVideo ? 'video' : 'image',
   };
 }

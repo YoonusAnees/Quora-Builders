@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Film, Images, MapPin, Plus } from 'lucide-react';
+import { CheckCircle2, Clock, Film, Images, MapPin, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function ProjectCard({
@@ -9,9 +9,11 @@ export default function ProjectCard({
   category,
   description,
   slug,
+  status = 'Completed',
   mediaCount = 0,
   hasVideo = false,
 }) {
+  const isOngoing = String(status).toLowerCase() === 'ongoing';
   const cardContent = (
     <motion.div
       layout // Smooth transitions during filtering
@@ -37,13 +39,30 @@ export default function ProjectCard({
       {/* Default Overlay gradient */}
       <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent z-10" />
 
-      {/* Media Count / Video Indicator */}
-      {(mediaCount > 1 || hasVideo) && (
-        <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 bg-black/65 backdrop-blur-sm border border-white/15 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-          {hasVideo ? <Film className="h-3 w-3 text-accent" /> : <Images className="h-3 w-3 text-accent" />}
-          <span>{hasVideo ? 'Photos & Video' : `${mediaCount} Photos`}</span>
-        </div>
-      )}
+      {/* Status & Media Chips */}
+      <div className="absolute top-4 left-4 right-16 z-20 flex flex-wrap items-center gap-2">
+        <span
+          className={`inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm ${
+            isOngoing
+              ? 'bg-amber-400 text-[#07111f]'
+              : 'bg-emerald-500/95 text-white'
+          }`}
+        >
+          {isOngoing ? (
+            <Clock className="h-3 w-3 shrink-0" />
+          ) : (
+            <CheckCircle2 className="h-3 w-3 shrink-0" />
+          )}
+          <span>{isOngoing ? 'Ongoing' : 'Finished'}</span>
+        </span>
+
+        {(mediaCount > 1 || hasVideo) && (
+          <div className="inline-flex items-center gap-1.5 bg-black/65 backdrop-blur-sm border border-white/15 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+            {hasVideo ? <Film className="h-3 w-3 text-accent" /> : <Images className="h-3 w-3 text-accent" />}
+            <span>{hasVideo ? 'Photos & Video' : `${mediaCount} Photos`}</span>
+          </div>
+        )}
+      </div>
 
       {/* Overlay Details */}
       <div className="absolute inset-0 z-20 p-6 flex flex-col justify-end text-white">
