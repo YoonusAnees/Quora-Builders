@@ -30,6 +30,19 @@ import SectionTitle from '../components/SectionTitle';
 import PageWrapper from '../components/PageWrapper';
 import TeamOrgNetwork from '../components/TeamOrgNetwork';
 import founder from "../assets/founder.jpg"
+import engineeringDivision from "../assets/EngineeringDivision.jpg"
+import architecturalPlanning from "../assets/Architectural Planning Team.webp"
+import fieldoperatoin from "../assets/Field Opearation.webp"
+import TheFoundation from "../assets/The Foundation.webp"
+import ModerArchitectureSync from "../assets/Modern Architectural Sync.webp"
+import kandy from "../assets/Kandy's Trusted Home Builder.webp"
+import HillsideResidenceBreakthroughs from "../assets/hills.webp"
+import FRW from "../assets/guide-temporary-permanent-shoring.webp"
+import EPS from "../assets/The-EPS-insulation-sandwich-panels-as-building-wall-and-roof-materials.webp"
+import Turnkey from "../assets/Turnkey Finishing.webp"
+
+
+import GI from "../assets/geotechnical-investigation.webp"
 
 import SEO from '../components/SEO';
 import { COMPANY } from '../config/company';
@@ -97,7 +110,7 @@ export default function About() {
       badge: "Chapter I: The Foundation",
       title: "Forging Engineering Rigor in Kandy",
       subtitle: "From local geotechnical surveys to structured residential contracting.",
-      image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200",
+      image: TheFoundation,
       quote: "A house in Kandy begins not with brickwork, but with understanding the slope and soil beneath.",
       speaker: "Quora Lead Civil Engineer",
       metricValue: "2",
@@ -115,7 +128,7 @@ export default function About() {
       badge: "Chapter II: Expanding Horizons",
       title: "Hillside Residence Breakthroughs",
       subtitle: "Constructing multi-storey family homes across Kandy's prime suburbs.",
-      image: "https://res.cloudinary.com/dg5tgcijn/image/upload/v1796156025/image-005_csuk5o.jpg",
+      image: HillsideResidenceBreakthroughs,
       quote: "Steep topography is an engineering opportunity when foundations are anchored directly to bedrock.",
       speaker: "Senior Structural Project Lead",
       metricValue: "15+",
@@ -133,7 +146,7 @@ export default function About() {
       badge: "Chapter III: Modern Architectural Sync",
       title: "3D BIM Drafting & Eco Building",
       subtitle: "Combining 3D digital walkthroughs with rain-resilient building materials.",
-      image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200",
+      image: ModerArchitectureSync,
       quote: "We design homes optimized for Kandy's hill country climate, natural lighting, and heavy rainfall.",
       speaker: "Principal Architectural Designer",
       metricValue: "100%",
@@ -149,14 +162,14 @@ export default function About() {
       id: "chapter-4",
       year: "2025+",
       badge: "Chapter IV: Excellence & Beyond",
-      title: "Kandy's Trusted Home Builder",
+      title: "Kandy's Trusted Construction Builder",
       subtitle: "25+ completed residential developments and active sites across Kandy.",
-      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200",
-      quote: "When clients walk into a Quora-built residence, they experience durability, elegance, and peace of mind.Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service. Our goal is to create spaces that combine functionality, durability and modern design while building long-lasting relationships with our clients.",
+      image: kandy,
+      quote: "When clients walk into a Quora-built residence, they experience durability, elegance, and peace of mind.Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service.",
       speaker: "Quora Executive Management",
       metricValue: "25+",
       metricLabel: "Completed Landmarks",
-      story: "Today, Quora Builders stands as a leading building construction and structural engineering firm in Kandy, Sri Lanka. Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service. Our goal is to create spaces that combine functionality, durability and modern design while building long-lasting relationships with our clients.",
+      story: "Today, Quora Builders stands as a leading building construction and structural engineering firm in Kandy, Sri Lanka. Since then, Quora Builders has continued its journey with a commitment to quality workmanship, customer satisfaction and professional service.",
       highlights: [
         "Over 25 completed luxury and family residences across Kandy.",
         "Maintained 100% on-time handover record.",
@@ -184,7 +197,7 @@ export default function About() {
       phase: "01",
       title: "Geotechnical Analysis & Soil Drilling",
       subtitle: "Mapping soil composition, bedrock depth, and foundation load tolerance.",
-      image: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=800",
+      image: GI,
       icon: Ruler,
       stat: "Geotechnical Core Drills",
       description: "Before foundation work begins, core drills and topographical mapping evaluate soil load-bearing capacity to prevent foundation settling or earth shifts."
@@ -193,7 +206,7 @@ export default function About() {
       phase: "02",
       title: "Foundation & Retaining Walls",
       subtitle: "Constructing stepped pile footings and reinforced concrete retaining walls.",
-      image: "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=800",
+      image: FRW,
       icon: HardHat,
       stat: "Grade 30 Structural Concrete",
       description: "Stepped concrete footings and retaining walls with weep hole drainage systems are constructed to secure hillside plots against heavy monsoon rains."
@@ -202,7 +215,7 @@ export default function About() {
       phase: "03",
       title: "Superstructure & Roof Enclosure",
       subtitle: "Erecting columns, brick masonry, and timber/steel roof structures.",
-      image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=800",
+      image: EPS,
       icon: Layers,
       stat: "High-Tensile Rebar Steel",
       description: "Columns and masonry walls are erected with high-grade cement and reinforced steel. Roof trusses and waterproofing membranes enclose the building envelope."
@@ -211,7 +224,7 @@ export default function About() {
       phase: "04",
       title: "Turnkey Finishing & Key Handover",
       subtitle: "Tiling, teak door joinery, utility testing, and final quality audit.",
-      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800",
+      image: Turnkey,
       icon: CheckCircle2,
       stat: "100% Quality Punch-List",
       description: "Final micro-inspections, utility wiring checks, titanium/porcelain tile polishing, and keys handover alongside complete structural warranty documentation."
@@ -250,21 +263,21 @@ export default function About() {
       name: "Engineering Division",
       role: "Chartered Civil & Structural Engineers",
       bio: "Our lead civil engineering team oversees geotechnical soil testing, foundation design on sloped land, structural calculations, and CIDA compliance.",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400",
+      image: engineeringDivision,
       philosophy: "Precision structural engineering is the true bedrock of every home in Kandy."
     },
     {
       name: "Architectural Planning Team",
       role: "Architectural & 3D BIM Designers",
       bio: "Our architectural team specializes in custom 2D floor plans, 3D walkthroughs, and submission drawings for Kandy Municipal Council and Pradeshiya Sabhas.",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400",
+      image: architecturalPlanning,
       philosophy: "We design homes that embrace Kandy's natural landscape, sunlight, and ventilation."
     },
     {
       name: "Field Operations Division",
       role: "Project Managers & Site Supervisors",
       bio: "Our site managers supervise daily concrete pours, brickwork alignment, material testing, safety protocols, and weekly client progress reports.",
-      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400",
+      image: fieldoperatoin,
       philosophy: "On-site discipline and transparent communication ensure timely key handovers."
     }
   ];
@@ -648,11 +661,6 @@ export default function About() {
                   className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center"
                 >
                   <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-                    <div className="inline-flex items-center space-x-2 bg-accent/15 border border-accent/40 text-accent-hover px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider">
-                      <span>Phase {currStage.phase} of 04</span>
-                      <span>•</span>
-                      <span className="truncate">{currStage.stat}</span>
-                    </div>
 
                     <h3 className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-primary leading-tight">
                       {currStage.title}
