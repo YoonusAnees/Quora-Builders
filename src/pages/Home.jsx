@@ -4,14 +4,13 @@ import { Link } from 'react-router-dom';
 import CountUpModule from "react-countup";
 const CountUp = CountUpModule.default || CountUpModule;
 
-import { HardHat, ShieldCheck, Clock, Users, ArrowRight, CheckCircle2, Star, MapPin, Calculator, Building2, Home as HomeIcon, Wrench } from 'lucide-react';
+import { HardHat, ShieldCheck, Clock, Users, ArrowRight, CheckCircle2, Star, MapPin, Calculator, Home as HomeIcon } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import SectionTitle from '../components/SectionTitle';
-import ServiceCard from '../components/ServiceCard';
 import ProjectCard from '../components/ProjectCard';
 import PageWrapper from '../components/PageWrapper';
 import SEO from '../components/SEO';
-import { COMPANY, PROJECTS, SERVICES, LOCATIONS, HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA } from '../config/company';
+import { COMPANY, HOME_FAQS, HOME_FAQ_SCHEMA, PROJECTS, SERVICES, LOCATIONS, HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA } from '../config/company';
 import heroImg from '../assets/Hero.webp';
 import aboutImg from '../assets/aboutquora.webp';
 import GoogleReviews from '../components/GoogleReviews';
@@ -72,10 +71,10 @@ export default function Home() {
   return (
     <PageWrapper>
       <SEO
-        title="Designing, Engineering & Building Construction in Kandy, Sri Lanka"
-        description="Quora Builders is a premier building construction and civil engineering firm in Kandy, Sri Lanka. Specialized in custom luxury homes, commercial buildings, sloped land foundation engineering, and turnkey construction."
+        title="Quora Builders | Premier Building Construction & Civil Engineering in Sri Lanka"
+        description="Quora Builders is a premier building construction and civil engineering firm in Kandy, Sri Lanka. Specialized in custom luxury homes, commercial buildings, sloped land foundation engineering, fixed-line BOQ pricing, and turnkey projects across Sri Lanka."
         canonical="/"
-        schema={[HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA]}
+        schema={[HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA, HOME_FAQ_SCHEMA]}
       />
 
       {/* Hero Section */}
@@ -397,6 +396,32 @@ export default function Home() {
               <GoogleReviews />
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions (Search & AI Answer-Engine Optimization) */}
+      <section className="py-20 bg-white border-t border-gray-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            subtitle="CONSTRUCTION FAQ"
+            title="Building Construction in Sri Lanka — Common Questions"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {HOME_FAQS.map((faq, idx) => (
+              <div
+                key={idx}
+                className="bg-neutral-light border border-gray-200 rounded-xl p-6 space-y-2.5"
+              >
+                <h3 className="text-base font-extrabold text-primary leading-snug">
+                  {faq.q}
+                </h3>
+                <p className="text-sm text-neutral-muted leading-relaxed">
+                  {faq.a}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

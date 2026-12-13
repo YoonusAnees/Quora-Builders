@@ -6,7 +6,7 @@ export default function SEO({
   description,
   canonical,
   type = "website",
-  image = "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200",
+  image = "Modern Architectural Sync.webp",
   schema = null,
   noIndex = false
 }) {
@@ -44,13 +44,18 @@ export default function SEO({
       'meta[name="robots"]',
       'name',
       'robots',
-      noIndex ? 'noindex, nofollow' : 'index, follow'
+      noIndex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     );
+    updateMetaTag('meta[name="geo.region"]', 'name', 'geo.region', 'LK-2');
+    updateMetaTag('meta[name="geo.placename"]', 'name', 'geo.placename', 'Kandy, Sri Lanka');
 
     // 3. Open Graph Meta Tags
     updateMetaTag('meta[property="og:title"]', 'property', 'og:title', fullTitle);
     updateMetaTag('meta[property="og:description"]', 'property', 'og:description', metaDescription);
     updateMetaTag('meta[property="og:type"]', 'property', 'og:type', type);
+    updateMetaTag('meta[property="og:locale"]', 'property', 'og:locale', 'en_LK');
     updateMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     updateMetaTag('meta[property="og:image"]', 'property', 'og:image', image);
     updateMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', 'Quora Builders');
@@ -98,6 +103,7 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:type" content={type} />
+      <meta property="og:locale" content="en_LK" />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={image} />
       <meta property="og:site_name" content="Quora Builders" />

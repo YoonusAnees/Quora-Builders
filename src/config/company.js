@@ -38,7 +38,7 @@ export const COMPANY = {
 
 export const HOME_CONSTRUCTION_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "BuildingAndConstructionBusiness",
+  "@type": ["GeneralContractor", "HomeAndConstructionBusiness"],
   "@id": "https://quorabuilders.com/#organization",
   "name": "Quora Builders",
   "alternateName": ["QuoraBuilders", "Quora Builder"],
@@ -46,9 +46,14 @@ export const HOME_CONSTRUCTION_BUSINESS_SCHEMA = {
   "url": "https://quorabuilders.com/",
   "email": "info@quorabuilders.com",
   "telephone": "+94 77 302 0979",
+  "foundingDate": "2017",
+  "founder": [
+    { "@type": "Person", "name": "Mohammed Shakir" },
+    { "@type": "Person", "name": "Mohammed Razeel" }
+  ],
   "priceRange": "$$$",
   "image": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200",
-  "description": "Quora Builders is a premier Building Construction and civil engineering firm in Kandy, Sri Lanka, specializing in custom residential homes, sloped terrain foundation engineering, and turnkey building.",
+  "description": "Quora Builders is a premier Building Construction and civil engineering firm in Kandy, Sri Lanka, specializing in custom residential homes, commercial buildings, sloped terrain foundation engineering, and turnkey building across Sri Lanka.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Akurana",
@@ -68,7 +73,18 @@ export const HOME_CONSTRUCTION_BUSINESS_SCHEMA = {
     "opens": "08:00",
     "closes": "18:00"
   },
+  "knowsAbout": [
+    "Building Construction",
+    "Turnkey Home Construction in Sri Lanka",
+    "Commercial Building Construction",
+    "Architectural Design and 3D Modeling",
+    "Structural Engineering",
+    "Hillside Foundation Engineering",
+    "BOQ Construction Cost Estimation"
+  ],
   "areaServed": [
+    { "@type": "Country", "name": "Sri Lanka" },
+    "Central Province",
     "Kandy",
     "Peradeniya",
     "Katugastota",
@@ -91,9 +107,42 @@ export const WEBSITE_SCHEMA = {
   "name": "Quora Builders",
   "alternateName": ["QuoraBuilders", "Quora Builder"],
   "url": "https://quorabuilders.com/",
+  "inLanguage": "en-LK",
   "publisher": {
     "@id": "https://quorabuilders.com/#organization"
   }
+};
+
+export const HOME_FAQS = [
+  {
+    q: "What types of building construction does Quora Builders handle in Sri Lanka?",
+    a: "Quora Builders delivers complete turnkey residential construction, multi-storey luxury villas, commercial buildings, renovations, and architectural 3D design engineered to CIDA/ICTAD standards across Kandy, Central Province, and Sri Lanka."
+  },
+  {
+    q: "How does Quora Builders ensure transparent construction pricing in Sri Lanka?",
+    a: "Every project starts with an itemized fixed-line Bill of Quantities (BOQ) specifying exact cement, steel, structural concrete, and finishing material grades so homeowners face zero hidden cost surprises."
+  },
+  {
+    q: "Can you engineer foundations for sloped or hilly land in Kandy and Central Province?",
+    a: "Yes. Founded by civil and structural engineers in 2017, Quora Builders specializes in geotechnical soil testing, stepped concrete pile footings, weep-hole drainage, and reinforced earth retaining walls built for Sri Lanka's hill country terrain and heavy monsoon rains."
+  },
+  {
+    q: "Do you manage architectural plans and council approvals end to end?",
+    a: "Yes. Our in-house architectural and engineering team prepares 2D floor plans, 3D renders, structural drawings, and Municipal Council / Pradeshiya Sabha permit submissions before construction starts."
+  }
+];
+
+export const HOME_FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": HOME_FAQS.map((item) => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.a
+    }
+  }))
 };
 
 export const SERVICES = [

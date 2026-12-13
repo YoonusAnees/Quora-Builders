@@ -2,4 +2,38 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
+# Explicitly welcome AI search & answer-engine crawlers on public pages
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+
 Sitemap: https://quorabuilders.com/sitemap.xml
+# LLM-friendly markdown summary: https://quorabuilders.com/llms.txt
