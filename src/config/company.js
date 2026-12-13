@@ -44,6 +44,7 @@ export const HOME_CONSTRUCTION_BUSINESS_SCHEMA = {
   "alternateName": ["QuoraBuilders", "Quora Builder"],
   "legalName": "Quora Builders",
   "url": "https://quorabuilders.com/",
+  "logo": "https://quorabuilders.com/Logo.webp",
   "email": "info@quorabuilders.com",
   "telephone": "+94 77 302 0979",
   "foundingDate": "2017",
