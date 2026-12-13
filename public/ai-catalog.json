@@ -1,10 +1,10 @@
 {
   "$schema": "https://ard.spec.org/schema/v1/ai-catalog.json",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "provider": {
     "name": "Quora Builders",
     "url": "https://quorabuilders.com",
-    "description": "Building construction, architectural planning, and civil engineering company in Akurana, Kandy, Sri Lanka.",
+    "description": "Building construction, architectural planning, and civil engineering company headquartered in Akurana, Kandy, serving Central Province and Sri Lanka since 2017.",
     "contact": {
       "email": "info@quorabuilders.com",
       "phone": "+94773020979"
@@ -34,15 +34,36 @@
     {
       "id": "services-overview",
       "type": "webpage",
-      "title": "Building Construction & Civil Engineering Services in Kandy",
+      "title": "Building Construction & Civil Engineering Services in Sri Lanka",
       "url": "https://quorabuilders.com/house-construction-kandy",
+      "mediaType": "text/html"
+    },
+    {
+      "id": "projects-portfolio",
+      "type": "webpage",
+      "title": "Completed & Ongoing Building Projects Portfolio",
+      "url": "https://quorabuilders.com/projects",
       "mediaType": "text/html"
     },
     {
       "id": "cost-guide",
       "type": "webpage",
       "title": "Sri Lanka Building Construction Cost Guide",
-      "url": "https://quorabuilders.com/costs",
+      "url": "https://quorabuilders.com/house-construction-cost-kandy",
+      "mediaType": "text/html"
+    },
+    {
+      "id": "blog-articles",
+      "type": "webpage",
+      "title": "Quora Builders Engineering & Construction Blog",
+      "url": "https://quorabuilders.com/blog",
+      "mediaType": "text/html"
+    },
+    {
+      "id": "about-company",
+      "type": "webpage",
+      "title": "About Quora Builders — Engineering Standards & History",
+      "url": "https://quorabuilders.com/about",
       "mediaType": "text/html"
     }
   ]
