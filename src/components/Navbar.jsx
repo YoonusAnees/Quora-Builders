@@ -4,7 +4,6 @@ import {
   Menu,
   X,
   Home,
-  Hammer,
   Wrench,
   Building2,
   Users,
@@ -17,9 +16,11 @@ import { motion, AnimatePresence, useScroll } from "framer-motion";
 import logo from "../assets/Logo.webp";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const [openMenuPath, setOpenMenuPath] = useState(null);
+  const isOpen = openMenuPath === location.pathname;
+  const setIsOpen = (open) => setOpenMenuPath(open ? location.pathname : null);
+  const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
@@ -29,10 +30,6 @@ export default function Navbar() {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
 
   const links = [
     { name: "Home", path: "/", icon: Home },
@@ -69,10 +66,10 @@ export default function Navbar() {
               </div>
 
               <div>
-                <h1 className="text-2xl font-black text-[#31499E] tracking-widest">
+                <p className="text-2xl font-black text-[#31499E] tracking-widest">
                   QUORA
                   <span className="text-[#F07929]"> BUILDERS</span>
-                </h1>
+                </p>
                 <p className="text-sm font-bold text-[#31499E]">
                   Designing & Construction
                 </p>
@@ -159,10 +156,10 @@ export default function Navbar() {
               </div>
 
               <div className="min-w-0">
-                <h1 className="text-[#31499E] font-black tracking-widest text-base sm:text-xl leading-none">
+                <p className="text-[#31499E] font-black tracking-widest text-base sm:text-xl leading-none">
                   QUORA
                   <span className="text-[#F07929]">BUILDERS</span>
-                </h1>
+                </p>
                 <p className="text-[9px] sm:text-[10px] tracking-[0.25em] text-[#31499E] mt-1">
                   Designing & Construction
 

@@ -4,17 +4,19 @@ import { Link } from 'react-router-dom';
 import CountUpModule from "react-countup";
 const CountUp = CountUpModule.default || CountUpModule;
 
-import { HardHat, ShieldCheck, Clock, Users, ArrowRight, CheckCircle2, Star, MapPin, Calculator, Home as HomeIcon } from 'lucide-react';
+import { HardHat, ShieldCheck, Clock, Users, ArrowRight, CheckCircle2, Star, MapPin, Calculator, Home as HomeIcon, Phone, MessageSquare } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import SectionTitle from '../components/SectionTitle';
 import ProjectCard from '../components/ProjectCard';
 import PageWrapper from '../components/PageWrapper';
+import ContactForm from '../components/ContactForm';
 import SEO from '../components/SEO';
 import { COMPANY, HOME_FAQS, HOME_FAQ_SCHEMA, PROJECTS, SERVICES, LOCATIONS, HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA } from '../config/company';
 import heroImg from '../assets/Hero.webp';
 import aboutImg from '../assets/aboutquora.webp';
 import GoogleReviews from '../components/GoogleReviews';
 import { fetchProjectsFromApi } from '../utils/api';
+import { trackLeadEvent } from '../utils/analytics';
 
 export default function Home() {
   const [featuredProjects, setFeaturedProjects] = useState(() => PROJECTS.slice(0, 3));
@@ -71,8 +73,8 @@ export default function Home() {
   return (
     <PageWrapper>
       <SEO
-        title="Quora Builders | Premier Building Construction & Civil Engineering in Sri Lanka"
-        description="Quora Builders is a premier building construction and civil engineering firm in Kandy, Sri Lanka. Specialized in custom luxury homes, commercial buildings, sloped land foundation engineering, fixed-line BOQ pricing, and turnkey projects across Sri Lanka."
+        title="Quora Builders | Building Construction Sri Lanka"
+        description="Turnkey luxury homes, commercial buildings, 3D architectural design & hillside engineering in Kandy, Sri Lanka. Get a free BOQ quote today."
         canonical="/"
         schema={[HOME_CONSTRUCTION_BUSINESS_SCHEMA, WEBSITE_SCHEMA, HOME_FAQ_SCHEMA]}
       />
@@ -84,9 +86,40 @@ export default function Home() {
         imageUrl={heroImg}
       />
 
-      {/* Statistics Section */}
+      {/* Primary H1, Key Stats & Immediate Next-Step CTAs */}
       <section className="bg-primary text-white py-12 relative z-20 border-b border-primary-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-primary-light/60 pb-8">
+            <div className="max-w-3xl space-y-2">
+              <span className="text-accent text-xs font-black uppercase tracking-widest block">
+                Quora Builders • Sri Lanka
+              </span>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
+                Building Construction, Architecture &amp; Engineering in Sri Lanka
+              </h1>
+              <p className="text-sm text-gray-300 leading-relaxed">
+                Turnkey residential homes, commercial buildings, hillside structural engineering, and fixed-line BOQ cost transparency.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="#home-quote-form"
+                className="bg-accent hover:bg-accent-hover text-primary font-black px-5 py-3 rounded text-xs sm:text-sm transition-colors shadow-lg"
+              >
+                Get Free BOQ Quote
+              </a>
+              <a
+                href={`tel:${COMPANY.phoneRaw}`}
+                onClick={() => trackLeadEvent('phone_call_cta')}
+                className="inline-flex items-center gap-2 border border-white/30 hover:border-accent text-white hover:text-accent font-bold px-5 py-3 rounded text-xs sm:text-sm transition-colors"
+              >
+                <Phone className="h-4 w-4 text-accent" />
+                <span>Call {COMPANY.phone}</span>
+              </a>
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {COMPANY.stats.map((stat, i) => (
               <motion.div
@@ -421,6 +454,61 @@ export default function Home() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Direct Quote & Site Visit Booking Section on Home */}
+      <section id="home-quote-form" className="py-20 bg-neutral-light border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <span className="text-accent font-extrabold tracking-widest text-xs uppercase block">
+                START YOUR PROJECT
+              </span>
+              <h2 className="text-3xl md:text-4xl font-black text-primary tracking-tight leading-tight">
+                Book a Site Assessment or Free BOQ Quote
+              </h2>
+              <p className="text-neutral-muted text-sm md:text-base leading-relaxed">
+                Speak directly with our civil engineers in Kandy for soil load assessments, 3D architectural designs, or itemized building construction cost estimates across Sri Lanka.
+              </p>
+
+              <div className="space-y-3 pt-2">
+                <a
+                  href={`tel:${COMPANY.phoneRaw}`}
+                  onClick={() => trackLeadEvent('phone_call_home_section')}
+                  className="flex items-center gap-3 p-4 rounded-xl bg-white border border-gray-200 hover:border-accent transition-colors shadow-sm"
+                >
+                  <div className="p-2.5 rounded-lg bg-primary text-accent shrink-0">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold uppercase text-neutral-muted">Call Our Engineers</div>
+                    <div className="text-sm font-black text-primary">{COMPANY.phone}</div>
+                  </div>
+                </a>
+
+                <a
+                  href={COMPANY.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackLeadEvent('whatsapp_home_section')}
+                  className="flex items-center gap-3 p-4 rounded-xl bg-white border border-gray-200 hover:border-accent transition-colors shadow-sm"
+                >
+                  <div className="p-2.5 rounded-lg bg-accent text-primary shrink-0">
+                    <MessageSquare className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold uppercase text-neutral-muted">Book via WhatsApp</div>
+                    <div className="text-sm font-black text-primary">Schedule Kandy Site Inspection</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>

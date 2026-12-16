@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Send, CheckCircle2 } from 'lucide-react';
 import CloudinaryImageUploader from './CloudinaryImageUploader';
+import { trackLeadEvent } from '../utils/analytics';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -30,6 +31,7 @@ export default function ContactForm() {
     e.preventDefault();
 
     setIsSubmitting(true);
+    trackLeadEvent('quote_form');
 
     const phoneNumber = "94761310771"; // Your WhatsApp number
 

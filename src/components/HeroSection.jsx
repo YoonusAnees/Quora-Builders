@@ -400,7 +400,7 @@ export default function HeroSection({
               </span>
             </div>
 
-            <h1 className="max-w-4xl text-[38px] font-black leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl xl:text-[82px]">
+            <h2 className="max-w-4xl text-[38px] font-black leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl xl:text-[82px]">
               {title.split(" ").map((word, index) => (
                 <span
                   key={index}
@@ -409,7 +409,7 @@ export default function HeroSection({
                   {word}{" "}
                 </span>
               ))}
-            </h1>
+            </h2>
 
             <p className="mt-5 max-w-2xl text-sm font-medium leading-7 text-white/75 sm:text-base md:text-lg">
               {subtitle}

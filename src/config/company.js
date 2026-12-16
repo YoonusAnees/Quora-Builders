@@ -74,6 +74,59 @@ export const HOME_CONSTRUCTION_BUSINESS_SCHEMA = {
     "opens": "08:00",
     "closes": "18:00"
   },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+94-77-302-0979",
+    "contactType": "sales",
+    "email": "info@quorabuilders.com",
+    "areaServed": "LK"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Building Construction & Engineering Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Turnkey Residential & Luxury Home Construction",
+          "url": "https://quorabuilders.com/services/building-construction"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Commercial Building Construction",
+          "url": "https://quorabuilders.com/services"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Architectural Design, 3D Visualization & Council Approvals",
+          "url": "https://quorabuilders.com/services/architectural-design"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Structural Engineering & Hillside Foundations",
+          "url": "https://quorabuilders.com/services/structural-engineering"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Fixed-Line BOQ Cost Estimation & Project Management",
+          "url": "https://quorabuilders.com/house-construction-cost-kandy"
+        }
+      }
+    ]
+  },
   "knowsAbout": [
     "Building Construction",
     "Turnkey Home Construction in Sri Lanka",
