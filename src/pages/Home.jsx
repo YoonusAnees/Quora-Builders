@@ -16,7 +16,6 @@ import heroImg from '../assets/Hero.webp';
 import aboutImg from '../assets/aboutquora.webp';
 import GoogleReviews from '../components/GoogleReviews';
 import { fetchProjectsFromApi } from '../utils/api';
-import { trackLeadEvent } from '../utils/analytics';
 
 export default function Home() {
   const [featuredProjects, setFeaturedProjects] = useState(() => PROJECTS.slice(0, 3));
@@ -111,7 +110,6 @@ export default function Home() {
               </a>
               <a
                 href={`tel:${COMPANY.phoneRaw}`}
-                onClick={() => trackLeadEvent('phone_call_cta')}
                 className="inline-flex items-center gap-2 border border-white/30 hover:border-accent text-white hover:text-accent font-bold px-5 py-3 rounded text-xs sm:text-sm transition-colors"
               >
                 <Phone className="h-4 w-4 text-accent" />
@@ -476,7 +474,6 @@ export default function Home() {
               <div className="space-y-3 pt-2">
                 <a
                   href={`tel:${COMPANY.phoneRaw}`}
-                  onClick={() => trackLeadEvent('phone_call_home_section')}
                   className="flex items-center gap-3 p-4 rounded-xl bg-white border border-gray-200 hover:border-accent transition-colors shadow-sm"
                 >
                   <div className="p-2.5 rounded-lg bg-primary text-accent shrink-0">
@@ -492,7 +489,6 @@ export default function Home() {
                   href={COMPANY.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackLeadEvent('whatsapp_home_section')}
                   className="flex items-center gap-3 p-4 rounded-xl bg-white border border-gray-200 hover:border-accent transition-colors shadow-sm"
                 >
                   <div className="p-2.5 rounded-lg bg-accent text-primary shrink-0">

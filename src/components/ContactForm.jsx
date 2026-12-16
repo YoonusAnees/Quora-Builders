@@ -31,7 +31,7 @@ export default function ContactForm() {
     e.preventDefault();
 
     setIsSubmitting(true);
-    trackLeadEvent('quote_form');
+    trackLeadEvent('quote_form', { project_type: formData.projectType });
 
     const phoneNumber = "94761310771"; // Your WhatsApp number
 
